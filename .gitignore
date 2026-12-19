@@ -1,0 +1,43 @@
+﻿# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Database files
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Log files
+*.log
+
+# Coverage files
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Local backend logs
+backend-error.txt
+backend-log.txt
