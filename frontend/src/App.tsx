@@ -52,10 +52,18 @@ function App() {
     }
   }, [])
 useEffect(() => {
-  void loadDashboard()
+  const initialLoad = window.setTimeout(() => {
+    void loadDashboard()
+  }, 0)
 
-  const timer = window.setInterval(() => void loadDashboard(), 10000)
-  return () => window.clearInterval(timer)
+  const timer = window.setInterval(() => {
+    void loadDashboard()
+  }, 10000)
+
+  return () => {
+    window.clearTimeout(initialLoad)
+    window.clearInterval(timer)
+  }
 }, [loadDashboard])
 
   const runAnalysis = async () => {

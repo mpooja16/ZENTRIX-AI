@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { isAxiosError } from 'axios'
 import {
   ShieldCheck,
   RefreshCw,
@@ -59,9 +60,13 @@ function Recovery() {
     }
   }
 
-  useEffect(() => {
+      useEffect(() => {
+  const initialLoad = window.setTimeout(() => {
     void loadPlan()
-  }, [])
+  }, 0)
+
+  return () => window.clearTimeout(initialLoad)
+}, [])
 
   // Restart only the dedicated ZENTRIX test service after operator approval.
   const executeRecovery = async () => {
@@ -76,21 +81,29 @@ function Recovery() {
     setVerified(false)
     setError('')
 
-    try {
+        try {
       const response = await zentrixAPI.executeTestServiceRecovery()
 
       setResult(response.data.message)
       setVerified(true)
-    } catch (err: any) {
-      setError(
-        err.response?.data?.detail?.message ||
-        'Recovery execution failed. Check the backend.'
-      )
+    } catch (err: unknown) {
+      const fallback = 'Recovery execution failed. Check the backend.'
+
+      if (isAxiosError<{ detail?: string | { message?: string } }>(err)) {
+        const detail = err.response?.data?.detail
+
+        setError(
+          typeof detail === 'string'
+            ? detail
+            : detail?.message ?? fallback
+        )
+      } else {
+        setError(fallback)
+      }
     } finally {
       setExecuting(false)
     }
   }
-
   return (
     <div className="page-container">
       <header className="topbar">
