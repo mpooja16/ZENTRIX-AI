@@ -1,241 +1,271 @@
-\# ZENTRIX AI
+# 🛡️ ZENTRIX AI
+
+### Intelligent Software Reliability Monitoring, Anomaly Detection, Root Cause Analysis & Controlled Recovery
+
+\<p align="center">
+&#x20; \<strong>Monitor. Detect. Diagnose. Recover. Verify.\</strong>
+\</p>
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12-blue?logo=python\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react\&logoColor=black)" />
+&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/License-Apache%202.0-green.svg](https://img.shields.io/badge/License-Apache%202.0-green.svg)" />
+\</p>
+
+ZENTRIX AI is a software reliability monitoring research prototype that observes system resource behaviour, detects statistical anomalies, analyses application logs, investigates probable incident causes and supports operator-approved recovery.
+
+It combines a React dashboard with a Python-based monitoring and diagnosis backend to provide a unified system reliability workspace.
 
+---
 
+## 1. Problem Statement
 
-\### Intelligent Software Reliability Monitoring, Anomaly Detection, Root Cause Analysis and Controlled Recovery
+Software systems can experience resource exhaustion, abnormal performance, application errors and service interruptions.
 
+Traditional monitoring tools often require engineers to investigate metrics, logs and recovery procedures separately.
 
+ZENTRIX AI aims to bring these activities into one workflow:
 
-ZENTRIX AI is a research prototype designed to monitor system resources, detect abnormal behaviour, analyse application logs, investigate probable incident causes and support controlled recovery operations.
+- Monitor system resource behaviour.
+- Identify abnormal resource patterns.
+- Analyse configured application logs.
+- Investigate probable incident causes.
+- Review historical incident information.
+- Recommend controlled recovery actions.
+- Verify service health after an approved recovery operation.
 
+## 2. Key Features
 
+| Module                | Implementation                                                    |
+| --------------------- | ----------------------------------------------------------------- |
+| Live Monitoring       | CPU, memory, disk and network I/O telemetry collection            |
+| Anomaly Detection     | Statistical reference values, thresholds and anomaly scoring      |
+| Log Analysis          | Keyword-based application log analysis                            |
+| Root Cause Analysis   | Heuristic diagnosis using telemetry and log evidence              |
+| Evidence Correlation  | Identifies co-occurring anomalies and application errors          |
+| Trend Estimation      | Analyses recent telemetry for rising, falling and stable patterns |
+| Incident Management   | Persistent incident records, severity filters and investigation   |
+| Recovery Planning     | DRY_RUN recommendations                                           |
+| Controlled Recovery   | Operator-approved restart of an isolated test service             |
+| Recovery Verification | Post-restart health check                                         |
 
-It combines live telemetry monitoring, statistical anomaly detection, rule-based diagnosis, trend analysis, historical incident analysis and operator-approved recovery in a web-based dashboard.
+**Important implementation details:**
 
+- Anomaly detection is statistical, not a trained machine-learning model.
+- Root cause analysis is heuristic and identifies probable causes, not proven causality.
+- Network monitoring collects bytes sent and received; it is not presented as a network utilisation percentage.
+- Recovery execution is restricted to the dedicated local test service.
 
+## 3. System Architecture
 
-\## 1. Project Overview
+```mermaid
+flowchart TD
+    A[System Resources] --> B[Telemetry Collector]
+    A2[Application Logs] --> C[Log Analyzer]
 
+    B --> D[Statistical Anomaly Detector]
+    B --> E[Trend Analysis]
 
+    D --> F[Diagnosis Engine]
+    C --> F
+    E --> F
 
-Modern software systems can experience resource exhaustion, application errors and unexpected performance degradation. Identifying these issues and investigating their probable causes can be time-consuming.
+    F --> G[Incident Management]
+    G --> H[SQLite Database]
 
+    F --> I[Recovery Planner]
+    I --> J[DRY_RUN Recommendations]
+    J --> K[Operator Approval]
+    K --> L[Isolated Test Service]
+    L --> M[Health Verification]
 
+    N[React + TypeScript Dashboard] <-->|REST API| O[FastAPI Backend]
+    O --> B
+    O --> C
+    O --> F
+    O --> G
+    O --> I
+```
 
-ZENTRIX AI provides a centralised framework for monitoring system health and supporting incident investigation.
+## 4. Technology Stack
 
+| Technology  | Purpose                                   |
+| ----------- | ----------------------------------------- |
+| Python 3.12 | Backend implementation                    |
+| FastAPI     | REST API framework                        |
+| React       | Frontend dashboard                        |
+| TypeScript  | Frontend development                      |
+| Vite        | Frontend development and build            |
+| SQLite      | Persistent incident and telemetry storage |
+| psutil      | Host resource and network I/O collection  |
+| Axios       | API communication                         |
+| Recharts    | Dashboard visualisation                   |
+| pytest      | Backend testing                           |
+| Uvicorn     | ASGI server                               |
+| Streamlit   | Legacy dashboard                          |
 
+## 5. Application Modules
 
-\### Main Objectives
+### Overview
 
+Displays backend connectivity, current resource metrics, system status and recent incidents.
 
+### Incidents
 
-\- Monitor CPU, memory and disk utilisation.
+Provides incident records, severity filtering, incident search and detailed investigation.
 
-\- Detect abnormal system behaviour.
+### Analytics
 
-\- Analyse configured application logs.
+Displays current system resource utilisation through the monitoring API.
 
-\- Identify probable root causes of incidents.
+### Recovery
 
-\- Correlate resource anomalies with application log evidence.
+Displays recovery recommendations, DRY_RUN plans and the operator-approved test-service restart workflow.
 
-\- Compare incidents with historical records.
+## 6. API Overview
 
-\- Estimate resource usage trends.
+The FastAPI backend exposes monitoring, incident, calibration and recovery endpoints.
 
-\- Recommend safe recovery actions.
+| Endpoint                         | Purpose                                |
+| -------------------------------- | -------------------------------------- |
+| `/health`                        | Backend health status                  |
+| `/metrics/current`               | Current system telemetry               |
+| `/trends/current`                | Current resource trend analysis        |
+| `/incidents`                     | Retrieve recorded incidents            |
+| `/incidents/analyze`             | Analyse current system conditions      |
+| `/incidents/{id}`                | Retrieve incident details              |
+| `/recovery/verify/{id}`          | Verify recovery status                 |
+| `/recovery/execute-test-service` | Execute approved test-service recovery |
 
-\- Execute explicitly approved recovery on an isolated test service.
+Interactive API documentation:
 
-\- Verify service availability after recovery.
+`http://127.0.0.1:8001/docs`
 
+## 7. Installation and Setup
 
+### Prerequisites
 
-\## 2. Key Features
+- Python 3.12
+- Node.js and npm
+- Git
 
+### Step 1 – Clone the repository
 
+```bash
+git clone https://github.com/mpooja16/ZENTRIX-AI.git
+cd ZENTRIX-AI
+```
 
-\### Live System Monitoring
+### Step 2 – Create and activate a Python environment
 
-Collects host resource metrics using Python and psutil.
+Windows PowerShell:
 
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
+### Step 3 – Install backend dependencies
 
-\### Statistical Anomaly Detection
+```powershell
+pip install -r requirements.txt
+```
 
-Identifies unusual resource utilisation using statistical reference values and predefined thresholds.
+### Step 4 – Start the FastAPI backend
 
+```powershell
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
+```
 
+Backend:
 
-\### Application Log Analysis
+`http://127.0.0.1:8001`
 
-Analyses configured application logs using keyword-based rules to identify errors and warnings.
+### Step 5 – Start the React frontend
 
+Open another terminal:
 
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-\### Root Cause Analysis
+Frontend:
 
-Uses rule-based diagnostic logic to identify probable causes based on telemetry and application log evidence.
+`http://localhost:5173`
 
+The Vite development proxy forwards `/api` requests to the backend.
 
+## 8. Testing and Validation
 
-\### Evidence Correlation
+Run backend tests:
 
-Identifies co-occurring resource anomalies and application errors. Correlation does not establish causality.
+```powershell
+python -m pytest -q
+```
 
+Run frontend lint:
 
+```powershell
+cd frontend
+npm run lint
+```
 
-\### Trend Estimation
+Build the frontend:
 
-Analyses recent telemetry samples to estimate rising, falling and stable resource trends.
+```powershell
+npm run build
+```
 
+The project has previously passed 16 backend tests, frontend linting and a production build. Re-run these commands after making changes to confirm the current state.
 
+## 9. Recovery Safety
 
-\### Historical Incident Analysis
+ZENTRIX AI separates recovery recommendations from recovery execution.
 
-Compares current incidents with previously stored incidents using rule-based matching.
+**DRY_RUN mode**
 
+- Generates recovery recommendations.
+- Does not modify system processes or services.
 
+**Approved recovery mode**
 
-\### Safe Recovery Planning
+- Requires explicit operator confirmation.
+- Restarts only the dedicated ZENTRIX test service on `localhost:8010`.
+- Performs a health verification after restart.
 
-Generates recommended recovery actions using DRY\_RUN planning. Recommendations do not automatically modify the system.
+This prototype does not perform autonomous recovery on production infrastructure.
 
+## 10. Research Scope and Limitations
 
+Current implementation focuses on statistical monitoring, heuristic diagnosis and controlled recovery.
 
-\### Controlled Recovery Execution
+The following are potential future enhancements, not currently implemented features:
 
-Provides an explicitly approved recovery operation restricted to the dedicated ZENTRIX test service running on localhost:8010.
+- Trained machine-learning anomaly detection.
+- Historical visual analytics dashboards.
+- LLM-based incident reasoning.
+- Multi-agent diagnosis and orchestration.
+- Production-grade distributed monitoring.
+- Integration with external observability platforms.
 
+## 11. Future Scope
 
+- Improve anomaly detection through trained models.
+- Introduce richer historical telemetry visualisation.
+- Improve diagnostic accuracy using contextual evidence.
+- Extend monitoring to distributed application environments.
+- Explore explainable AI-assisted incident investigation.
 
-\### Recovery Verification
+## 12. License
 
-Checks the isolated test service health after a restart.
+This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
 
+---
 
+\<p align="center">   \<strong>ZENTRIX AI\</strong>\<br/>   Intelligent Software Reliability Platform \</p>
 
-\## 3. Technology Stack
-
-
-
-| Technology | Purpose |
-
-|---|---|
-
-| Python 3.12 | Backend development |
-
-| React | Frontend user interface |
-
-| TypeScript | Frontend development |
-
-| Vite | Frontend development server and build |
-
-| FastAPI | Backend REST API |
-
-| SQLite | Incident and telemetry storage |
-
-| psutil | System resource monitoring |
-
-| scikit-learn | Available dependency for future model-based work |
-
-| pytest | Automated testing |
-
-| Axios | Frontend API communication |
-
-| Recharts | Dashboard data visualisation |
-
-| Uvicorn | ASGI application server |
-
-| Streamlit | Legacy dashboard |
-
-| PowerShell | Windows execution environment |
-
-
-
-\## 4. System Architecture
-
-
-
-ZENTRIX AI follows a modular frontend-backend architecture.
-
-
-
-```text
-
-&#x20;                ZENTRIX AI
-
-&#x20;                     |
-
-&#x20;         +-----------+-----------+
-
-&#x20;         |                       |
-
-&#x20;    React Frontend          FastAPI Backend
-
-&#x20;    TypeScript + Vite             |
-
-&#x20;         |                        |
-
-&#x20;         +------ REST API --------+
-
-&#x20;                                  |
-
-&#x20;                         Monitoring Layer
-
-&#x20;                                  |
-
-&#x20;                         Telemetry Collection
-
-&#x20;                                  |
-
-&#x20;                   +--------------+--------------+
-
-&#x20;                   |                             |
-
-&#x20;            Anomaly Detection              Log Analysis
-
-&#x20;                   |                             |
-
-&#x20;                   +--------------+--------------+
-
-&#x20;                                  |
-
-&#x20;                           Diagnosis Engine
-
-&#x20;                                  |
-
-&#x20;                   +--------------+--------------+
-
-&#x20;                   |                             |
-
-&#x20;            Evidence Correlation          Historical Analysis
-
-&#x20;                   |                             |
-
-&#x20;                   +--------------+--------------+
-
-&#x20;                                  |
-
-&#x20;                            Trend Analysis
-
-&#x20;                                  |
-
-&#x20;                           Recovery Planner
-
-&#x20;                                  |
-
-&#x20;                        Operator Approval Gate
-
-&#x20;                                  |
-
-&#x20;                         Isolated Test Service
-
-&#x20;                                  |
-
-&#x20;                         Health Verification
-
-&#x20;                                  |
-
-&#x20;                             SQLite Storage
+\<p align="center">   \<a href="[https://github.com/mpooja16/ZENTRIX-AI](https://github.com/mpooja16/ZENTRIX-AI)">GitHub Repository\</a> \</p>
