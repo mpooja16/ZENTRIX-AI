@@ -99,7 +99,23 @@ flowchart TD
 | Uvicorn | ASGI application server |
 | Streamlit | Legacy dashboard interface |
 
-## 5. Application Modules
+## 5. Dashboard Preview
+
+### Overview
+![ZENTRIX AI Overview](screenshots/overview.png)
+
+### Incident Management
+![ZENTRIX AI Incidents](screenshots/incidents.png)
+
+### Analytics
+![ZENTRIX AI Analytics](screenshots/analytics.png)
+
+### Recovery
+![ZENTRIX AI Recovery](screenshots/recovery.png)
+
+---
+
+## 6. Application Modules
 
 ### Overview
 - Backend connectivity status.
@@ -124,7 +140,7 @@ flowchart TD
 - Operator-approved test-service restart.
 - Post-recovery health verification.
 
-## 6. Backend API
+## 7. Backend API
 
 The FastAPI backend exposes endpoints for monitoring, incident management, calibration and recovery.
 
@@ -145,7 +161,7 @@ Additional calibration endpoints support baseline collection and approval workfl
 
 `http://127.0.0.1:8001/docs`
 
-## 7. Project Setup
+## 8. Project Setup
 
 ### Prerequisites
 
@@ -206,7 +222,7 @@ Frontend URL:
 
 The Vite development proxy forwards `/api` requests to the FastAPI backend.
 
-## 8. Testing and Validation
+## 9. Testing and Validation
 
 ### Backend tests
 
@@ -232,7 +248,7 @@ npm run build
 
 These checks help validate backend functionality, frontend code quality and production build readiness.
 
-## 9. Recovery Safety and Execution
+## 10. Recovery Safety and Execution
 
 ZENTRIX AI separates recovery planning from recovery execution to maintain operator control.
 
@@ -247,7 +263,7 @@ ZENTRIX AI separates recovery planning from recovery execution to maintain opera
 
 The current recovery implementation is designed for an isolated test environment and does not perform autonomous recovery on production infrastructure.
 
-## 10. Implementation Scope and Limitations
+## 11. Implementation Scope and Limitations
 
 The current implementation focuses on statistical monitoring, heuristic diagnosis and controlled recovery.
 
@@ -258,7 +274,7 @@ The current implementation focuses on statistical monitoring, heuristic diagnosi
 - Analytics currently displays live resource values rather than historical visual charts.
 - Recovery execution is restricted to an isolated local test service.
 
-## 11. Future Enhancements
+## 12. Future Enhancements
 
 Potential extensions include:
 
@@ -272,7 +288,7 @@ Potential extensions include:
 
 These are proposed enhancements and are not part of the current implementation.
 
-## 12. License
+## 13. License
 
 This project is licensed under the **Apache License 2.0**.
 
