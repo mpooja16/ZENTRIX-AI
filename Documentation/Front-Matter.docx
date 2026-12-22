@@ -1,0 +1,105 @@
+# ZENTRIX AI
+
+## INTELLIGENT SOFTWARE RELIABILITY MONITORING, ANOMALY DETECTION, ROOT CAUSE ANALYSIS AND HUMAN-APPROVED AUTOMATED RECOVERY SYSTEM
+
+**A PROJECT REPORT**
+
+Submitted in partial fulfilment of the requirements for the award of the degree of
+
+**BACHELOR OF TECHNOLOGY**
+
+in
+
+**ARTIFICIAL INTELLIGENCE AND DATA SCIENCE**
+
+Submitted by:
+
+**[STUDENT NAME]**
+
+**Register Number:** [REGISTER NUMBER]
+
+Under the Guidance of
+
+**[GUIDE NAME]**
+
+**DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND DATA SCIENCE**
+
+**GKM COLLEGE OF ENGINEERING AND TECHNOLOGY**
+
+**2026–2027**
+
+---
+
+# ABSTRACT
+
+Modern software applications require continuous monitoring to maintain performance, availability, and reliability. Unexpected resource utilization, abnormal application behaviour, and service failures can affect system performance and require time-consuming manual investigation.
+
+ZENTRIX AI is an intelligent software reliability monitoring and controlled recovery platform designed to identify abnormal system behaviour and assist in incident investigation. The system monitors important system parameters such as CPU utilization, memory utilization, and disk usage. It applies statistical anomaly detection and trend analysis to identify unusual resource patterns.
+
+The platform also examines available application logs and incident information to identify probable root causes. Based on the analysis, it generates recovery recommendations through a recovery planning module. A human approval mechanism is included to prevent unintended recovery operations.
+
+The implemented recovery executor supports restarting a dedicated test service and verifies its health after execution. A web-based dashboard developed using React and TypeScript provides system metrics, incident history, analytics, and recovery information. The backend is developed using Python and FastAPI, while SQLite is used for persistent storage.
+
+The project demonstrates an integrated approach to system monitoring, anomaly detection, incident diagnosis, and human-approved recovery. It provides a foundation for future enhancements involving advanced machine learning, generative AI-based diagnosis, and multi-agent reliability management.
+
+**Keywords:** Software Reliability, Anomaly Detection, Root Cause Analysis, System Monitoring, Recovery Automation, Statistical Analysis.
+
+---
+
+# ACKNOWLEDGEMENT
+
+I express my sincere gratitude to the management of GKM College of Engineering and Technology for providing the facilities and support required to complete this project.
+
+I extend my heartfelt thanks to the Principal and Head of the Department of Artificial Intelligence and Data Science for their encouragement and guidance throughout the project.
+
+I sincerely thank my project guide, **[GUIDE NAME]**, for valuable suggestions, technical guidance, and continuous support during the development of this project.
+
+I also thank all the faculty members and staff of the Department of Artificial Intelligence and Data Science for their support and encouragement.
+
+Finally, I express my gratitude to my family and friends for their motivation and support throughout the completion of this project.
+
+---
+
+# DECLARATION
+
+I hereby declare that the project report entitled **"ZENTRIX AI – Intelligent Software Reliability Monitoring, Anomaly Detection, Root Cause Analysis and Human-Approved Automated Recovery System"** is the original work carried out by me under the guidance of **[GUIDE NAME]**, Department of Artificial Intelligence and Data Science, GKM College of Engineering and Technology.
+
+I further declare that this project report has not been submitted, either in whole or in part, to any other university or institution for the award of any degree or diploma.
+
+**Place:** Chennai
+
+**Date:** [DATE]
+
+**Signature of the Student:** ____________________
+
+**Name:** [STUDENT NAME]
+
+---
+
+# CERTIFICATE
+
+This is to certify that the project report entitled **"ZENTRIX AI – Intelligent Software Reliability Monitoring, Anomaly Detection, Root Cause Analysis and Human-Approved Automated Recovery System"** is the bonafide work carried out by **[STUDENT NAME]**, Register Number **[REGISTER NUMBER]**, in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in Artificial Intelligence and Data Science at GKM College of Engineering and Technology during the academic year 2026–2027.
+
+**PROJECT GUIDE**
+
+Name: ____________________
+
+Signature: ____________________
+
+**HEAD OF THE DEPARTMENT**
+
+Name: ____________________
+
+Signature: ____________________
+
+**PRINCIPAL**
+
+Name: ____________________
+
+Signature: ____________________
+
+**External Examiner:** ____________________
+
+**Date:** ____________________
+
+**Place:** Chennai

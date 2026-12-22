@@ -1,0 +1,103 @@
+# CHAPTER 1
+# INTRODUCTION
+
+## 1.1 Introduction
+
+Software applications are widely used in organizations, businesses, and everyday activities. The reliability and availability of these applications are essential for providing uninterrupted services. However, software systems may experience performance degradation, unexpected failures, memory issues, and service interruptions.
+
+Traditional system monitoring tools mainly display system metrics and generate alerts when predefined thresholds are exceeded. They often require administrators to manually investigate the problem, identify its possible cause, and perform recovery operations.
+
+To address these challenges, **ZENTRIX AI** is proposed as an intelligent software reliability monitoring and recovery platform. The system continuously monitors important system resources such as CPU utilization, memory utilization, and disk usage. It applies statistical anomaly detection and trend analysis to identify unusual system behaviour.
+
+When an abnormal condition is detected, ZENTRIX AI analyses the available telemetry and application logs to identify possible causes. It then generates a recovery recommendation. Before executing a recovery operation, the system requires human approval.
+
+The proposed system also supports controlled recovery testing through a dedicated test service and verifies whether the service becomes healthy after the recovery operation.
+
+## 1.2 Problem Statement
+
+Modern software systems may experience unexpected performance issues and failures due to excessive resource utilization, abnormal application behaviour, and service-level problems.
+
+Existing monitoring approaches often depend on manual investigation and predefined alerts. This can increase the time required to identify problems and perform recovery operations.
+
+Therefore, there is a need for an intelligent monitoring system that can detect abnormal behaviour, analyse possible root causes, recommend suitable recovery actions, and verify recovery results while maintaining human control over execution.
+
+## 1.3 Objectives
+
+The main objectives of ZENTRIX AI are:
+
+1. To continuously monitor system resource utilization.
+2. To identify abnormal system behaviour using statistical anomaly detection.
+3. To analyse system performance trends.
+4. To examine application logs for possible errors.
+5. To identify probable causes of detected incidents.
+6. To generate intelligent recovery recommendations.
+7. To require human approval before executing recovery operations.
+8. To execute controlled recovery on a dedicated test service.
+9. To verify service health after recovery.
+10. To provide a centralized dashboard for monitoring and incident management.
+
+## 1.4 Scope of the Project
+
+ZENTRIX AI focuses on software reliability monitoring, anomaly detection, incident analysis, and controlled recovery.
+
+The system monitors CPU, memory, and disk utilization. It analyses telemetry data and application logs to identify unusual behaviour. It provides incident history, performance analytics, and recovery recommendations through a web-based dashboard.
+
+Recovery execution is limited to a dedicated test service. The system requires explicit user confirmation before performing the restart operation and checks the service health afterward.
+
+The project is developed as a software-based research prototype using Python, FastAPI, React, TypeScript, and SQLite.
+
+## 1.5 Existing System
+
+Traditional monitoring systems generally use predefined thresholds to identify resource utilization problems. They display metrics and generate alerts when system values exceed configured limits.
+
+However, these approaches may have limitations:
+
+- Limited ability to identify unusual behaviour beyond fixed thresholds.
+- Manual investigation is often required to understand incidents.
+- Root cause identification can be time-consuming.
+- Recovery operations may require administrator intervention.
+- Recovery verification may not be integrated into the monitoring workflow.
+
+## 1.6 Proposed System
+
+ZENTRIX AI introduces an integrated approach to software reliability monitoring and controlled recovery.
+
+The proposed system includes:
+
+- **System Monitoring:** Collects CPU, memory, and disk utilization.
+- **Anomaly Detection:** Uses statistical methods to identify abnormal resource behaviour.
+- **Trend Analysis:** Examines changes in resource utilization.
+- **Log Analysis:** Examines application logs for potential errors.
+- **Root Cause Diagnosis:** Analyses available information to identify probable causes.
+- **Recovery Planning:** Generates recommended recovery actions.
+- **Human Approval:** Requires user confirmation before recovery execution.
+- **Recovery Verification:** Checks the health of the dedicated test service after restart.
+- **Web Dashboard:** Displays system metrics, incidents, analytics, and recovery information.
+
+## 1.7 Advantages of the Proposed System
+
+1. Continuous monitoring of important system resources.
+2. Early identification of abnormal resource behaviour.
+3. Centralized incident management.
+4. Automated generation of recovery recommendations.
+5. Human-controlled recovery execution.
+6. Verification of recovery results.
+7. User-friendly web-based dashboard.
+8. Reduced dependence on manual monitoring and investigation.
+
+## 1.8 Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React, TypeScript |
+| Build Tool | Vite |
+| Backend | Python, FastAPI |
+| Database | SQLite |
+| Anomaly Detection | Statistical Detection |
+| Trend Analysis | Python |
+| API Communication | REST API |
+| Development Environment | Visual Studio Code |
+
+## 1.9 Organization of the Report
+
+This project report is organized into chapters. Chapter 1 introduces the project, problem statement, objectives, scope, and proposed system. Chapter 2 discusses the literature survey and existing approaches. Chapter 3 explains the system requirements and architecture. Chapter 4 describes the methodology and implementation. Chapter 5 presents the results and testing. Chapter 6 concludes the project and discusses future enhancements.

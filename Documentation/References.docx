@@ -1,0 +1,37 @@
+# REFERENCES AND BIBLIOGRAPHY
+
+## A. Research Papers and Books
+
+[1] R. Ewaschuk, "Monitoring Distributed Systems," in *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016. Available: https://sre.google/sre-book/monitoring-distributed-systems/
+
+[2] J. Soldani and A. Brogi, "Anomaly Detection and Failure Root Cause Analysis in (Micro)Service-Based Cloud Applications: A Survey," *ACM Computing Surveys*, vol. 55, no. 3, 2022. DOI: 10.1145/3501297.
+
+## B. Official Technical Documentation
+
+[3] Prometheus Authors, "Prometheus Documentation – Overview." Available: https://prometheus.io/docs/introduction/overview/
+
+[4] FastAPI, "FastAPI Documentation." Available: https://fastapi.tiangolo.com/
+
+[5] Python Software Foundation, "Python 3 Documentation." Available: https://docs.python.org/3/
+
+[6] React Team, "React Documentation." Available: https://react.dev/
+
+[7] Microsoft, "TypeScript Documentation." Available: https://www.typescriptlang.org/docs/
+
+[8] SQLite, "SQLite Documentation." Available: https://www.sqlite.org/docs.html
+
+[9] Vite, "Vite Documentation." Available: https://vite.dev/guide/
+
+[10] Axios, "Axios Documentation." Available: https://axios-http.com/docs/intro
+
+[11] Recharts, "Recharts Documentation." Available: https://recharts.org/
+
+## C. Development and Testing References
+
+[12] Pytest Development Team, "pytest Documentation." Available: https://docs.pytest.org/
+
+[13] Uvicorn, "Uvicorn Documentation." Available: https://www.uvicorn.org/
+
+[14] Lucide, "Lucide Icons Documentation." Available: https://lucide.dev/
+
+**Accessed on:** 21 December 2026.

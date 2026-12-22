@@ -1,120 +1,161 @@
 # ZENTRIX AI
 
-**An Intelligent Software Monitoring, Anomaly Detection, Root Cause Analysis and Safe Recovery Planning System**
+**An Intelligent Software Monitoring, Anomaly Detection, Root Cause Analysis and Controlled Recovery Framework**
 
-ZENTRIX AI is a research prototype designed to monitor host resources, identify abnormal system behaviour, analyse application logs, investigate probable causes of incidents and recommend safe recovery actions.
+ZENTRIX AI is a research prototype designed to monitor system resources, detect abnormal behaviour, analyse application logs, investigate probable incident causes and support controlled recovery operations.
 
-The system combines live system telemetry, statistical anomaly detection, rule-based diagnosis, evidence correlation, historical incident comparison and observational recovery verification.
+It integrates live telemetry monitoring, statistical anomaly detection, rule-based diagnosis, evidence correlation, trend estimation, historical incident analysis and approval-gated recovery execution in an interactive dashboard.
 
 ## 1. Project Overview
 
-Software systems can experience resource-related problems, application errors and unexpected performance changes. Identifying these issues and investigating their possible causes can take time.
+Modern software systems can experience resource exhaustion, application errors and unexpected performance degradation. Identifying these issues and determining their probable causes can be time-consuming.
 
-ZENTRIX AI aims to simplify this process through a centralised monitoring and diagnostic dashboard.
+ZENTRIX AI addresses this challenge through a centralised monitoring and incident diagnosis framework.
 
 ### Main Objectives
 
-- Monitor CPU, memory, disk and network usage.
-- Identify abnormal resource utilisation.
-- Analyse application log errors and warnings.
-- Identify probable incident root causes.
+- Monitor CPU, memory, disk and network utilisation.
+- Detect abnormal system behaviour.
+- Analyse application logs for errors and warnings.
+- Identify probable root causes of incidents.
 - Correlate system metrics with application log evidence.
 - Compare current incidents with historical incidents.
+- Estimate resource usage trends.
 - Recommend safe recovery actions.
-- Observe current metrics to assess recovery status.
+- Execute explicitly approved recovery on an isolated test service.
+- Verify service availability after recovery.
 
 ## 2. Key Features
 
 ### Live System Monitoring
-Collects real-time host metrics using Python and psutil.
+Collects host resource metrics using Python and psutil.
 
 ### Statistical Anomaly Detection
-Uses statistical deviations from initial reference values and critical thresholds to identify abnormal resource behaviour.
+Identifies unusual resource utilisation using statistical reference values and predefined thresholds.
 
 ### Application Log Intelligence
-Analyses application log entries and identifies errors, warnings and recurring error patterns using keyword-based rules.
+Analyses configured application logs to identify errors, warnings and recurring patterns.
 
 ### Root Cause Analysis
-Uses rule-based diagnosis to identify probable causes based on resource utilisation and application log evidence.
+Uses rule-based diagnostic logic to identify probable causes based on telemetry and application log evidence.
 
 ### Evidence Correlation
-Identifies co-occurring resource anomalies and application errors to support further investigation. Correlation does not establish causality.
+Identifies co-occurring resource anomalies and application errors to support incident investigation. Correlation does not establish causality.
 
 ### Trend Estimation
-Uses recent telemetry samples and first-to-last comparisons to estimate resource trends.
+Analyses recent telemetry samples to estimate rising, falling and stable resource trends.
 
 ### Historical Incident Intelligence
 Compares current incidents with previously stored incidents using root-cause and recurring error-pattern matching.
 
 ### Safe Recovery Planning
-Generates recommended recovery actions in DRY_RUN mode. No system changes are performed.
+Generates recommended recovery actions using DRY_RUN planning. Recommendations do not automatically modify the system.
+
+### Controlled Recovery Execution
+Provides an explicitly approved recovery operation restricted to the dedicated ZENTRIX test service running on localhost:8010.
 
 ### Recovery Verification
-Compares incident-time resource metrics with current metrics and reports whether the original resource issue remains high, has improved or whether a new issue has appeared.
+Checks the isolated test service health after a restart and verifies whether the service has become available again.
 
-Recovery verification is observational and does not confirm that a recovery action was executed.
+The separate incident recovery verification feature also compares incident-time and current resource metrics. Metric improvement alone does not establish that a recovery action caused the improvement.
 
 ## 3. Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python 3.12 | Core development |
-| FastAPI | Backend API |
-| Streamlit | Interactive dashboard |
-| psutil | Host resource monitoring |
-| SQLite | Incident storage |
+| FastAPI | Backend REST API |
+| Streamlit | Interactive monitoring dashboard |
+| psutil | System resource monitoring |
+| SQLite | Incident and telemetry storage |
 | pytest | Automated testing |
-| PowerShell | Windows execution |
+| Requests | API communication and health verification |
+| PowerShell | Windows execution environment |
+| Uvicorn | ASGI application server |
 
-## 4. Project Architecture
+## 4. System Architecture
+
+ZENTRIX AI follows a modular architecture.
+
+```text
+                 ZENTRIX AI
+                      |
+          +-----------+-----------+
+          |                       |
+     FastAPI Backend        Streamlit Dashboard
+          |                       |
+          +-----------+-----------+
+                      |
+             Monitoring Layer
+                      |
+             Telemetry Collection
+                      |
+          +-----------+-----------+
+          |                       |
+    Anomaly Detection       Log Intelligence
+          |                       |
+          +-----------+-----------+
+                      |
+              Diagnosis Engine
+                      |
+          +-----------+-----------+
+          |                       |
+    Evidence Correlation   Historical Analysis
+          |                       |
+          +-----------+-----------+
+                      |
+               Trend Analysis
+                      |
+               Recovery Planner
+                      |
+           Operator Approval Gate
+                      |
+          Isolated Test Service
+                      |
+             Health Verification
+                      |
+               SQLite Storage
+```
+
+## 5. Project Structure
 
 ```text
 ZENTRIX-AI/
-│
-├── app/
-│   ├── api/
-│   │   └── main.py
-│   ├── detection/
-│   │   └── anomaly.py
-│   ├── diagnosis/
-│   │   ├── engine.py
-│   │   ├── correlation.py
-│   │   └── historical.py
-│   ├── log_monitoring/
-│   │   ├── collector.py
-│   │   └── analyzer.py
-│   ├── monitoring/
-│   │   └── collector.py
-│   ├── prediction/
-│   │   └── trend.py
-│   ├── recovery/
-│   │   └── planner.py
-│   ├── services/
-│   │   └── analyzer.py
-│   ├── storage/
-│   │   └── database.py
-│   ├── config.py
-│   ├── schemas.py
-│   └── dashboard.py
-│
-├── data/
-│   └── logs/
-│       └── application.log
-│
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── TEST_PLAN.md
-│
-├── research/
-│   └── LITERATURE_REVIEW.md
-│
-├── tests/
-│
-├── requirements.txt
-└── README.md
+|
+|-- app/
+|   |-- api/
+|   |-- detection/
+|   |-- diagnosis/
+|   |-- log_monitoring/
+|   |-- monitoring/
+|   |-- prediction/
+|   |-- recovery/
+|   |   |-- executor.py
+|   |   |-- planner.py
+|   |   |-- test_service/
+|   |-- services/
+|   |-- storage/
+|   |-- config.py
+|   |-- schemas.py
+|   |-- dashboard.py
+|
+|-- data/
+|   |-- logs/
+|
+|-- docs/
+|   |-- ARCHITECTURE.md
+|   |-- TEST_PLAN.md
+|
+|-- research/
+|   |-- LITERATURE_REVIEW.md
+|
+|-- tests/
+|
+|-- requirements.txt
+|-- README.md
 ```
 
-## 5. Installation and Setup
+## 6. Installation and Setup
 
 ### Requirements
 
@@ -123,9 +164,9 @@ ZENTRIX-AI/
 - Visual Studio Code
 - Git
 
-### Windows PowerShell Setup
+### Windows PowerShell
 
-Clone or open the project repository and navigate to its root folder.
+Navigate to the project directory.
 
 Create a virtual environment:
 
@@ -145,11 +186,11 @@ Install dependencies:
 python -m pip install -r requirements.txt
 ```
 
-## 6. Running the Application
+## 7. Running the Application
 
-Open two terminals in the project directory and activate the virtual environment in both.
+The application uses three separate services for the complete demonstration.
 
-### Terminal 1: Start FastAPI Backend
+### Terminal 1: FastAPI Backend
 
 ```powershell
 python -m uvicorn app.api.main:app --host 127.0.0.1 --port 8001
@@ -159,7 +200,17 @@ API documentation:
 
 http://127.0.0.1:8001/docs
 
-### Terminal 2: Start Streamlit Dashboard
+### Terminal 2: Isolated Recovery Test Service
+
+```powershell
+python -m uvicorn app.recovery.test_service.app:app --host 127.0.0.1 --port 8010
+```
+
+Test service health:
+
+http://127.0.0.1:8010/health
+
+### Terminal 3: Streamlit Dashboard
 
 ```powershell
 python -m streamlit run app/dashboard.py --server.address 127.0.0.1 --server.port 8501
@@ -167,59 +218,90 @@ python -m streamlit run app/dashboard.py --server.address 127.0.0.1 --server.por
 
 Dashboard:
 
-http://127.0.0.1:8501
+http://localhost:8501
 
-## 7. Testing
+Keep all three services running during the complete recovery demonstration.
+
+## 8. Recovery Demonstration
+
+The controlled recovery feature demonstrates a restricted recovery workflow.
+
+1. Start the FastAPI backend.
+2. Start the isolated test service.
+3. Open the Streamlit dashboard.
+4. Navigate to Controlled Recovery Execution.
+5. Approve the recovery operation.
+6. ZENTRIX identifies the dedicated test-service process.
+7. The approved test service is restarted.
+8. The system checks the service health endpoint.
+9. A successful restart returns `restarted_and_verified`.
+
+The recovery executor is restricted to the dedicated local test service on port 8010. It does not restart the main ZENTRIX API, arbitrary processes or production services.
+
+## 9. Testing
 
 Run the complete automated test suite:
 
 ```powershell
-python -m pytest tests/ -v
+python -m pytest -q
 ```
 
-The current test suite contains 12 passing tests covering:
+The current verified test result is:
+
+**16 passed, 3 warnings.**
+
+Test coverage includes:
 
 - API health and metrics endpoints.
 - Incident analysis and history.
 - Statistical anomaly detection.
 - Root cause diagnosis.
-- Dry-run recovery planning.
-- Recovery verification scenarios.
+- Recovery planning.
+- Recovery verification.
+- Operator approval validation.
+- Test-service process identification.
+- Rejection of unrelated processes.
 
-## 8. Safety and Limitations
+The three warnings are dependency/framework deprecation warnings and do not indicate test failures.
 
-ZENTRIX AI is a research prototype and not a production-ready autonomous monitoring or remediation platform.
+## 10. Safety and Limitations
+
+ZENTRIX AI is a research prototype and is not a production-ready autonomous remediation platform.
 
 Current implementation limitations:
 
 - Anomaly detection uses statistical reference values, not a trained machine-learning model.
-- Trend estimation uses a first-to-last comparison heuristic.
-- Root cause analysis and evidence correlation use predefined rules.
-- Historical comparison uses matching root causes and recurring error messages, not semantic similarity.
-- Application log analysis uses the configured sample log source.
-- Recovery recommendations are not automatically executed.
-- Recovery verification observes metric changes but cannot establish that an action caused an improvement.
+- Trend estimation uses explainable threshold and telemetry comparison logic.
+- Root cause diagnosis uses predefined rules and heuristics.
+- Evidence correlation identifies co-occurring events, not proven causal relationships.
+- Historical incident comparison uses rule-based matching, not semantic similarity.
+- Application log analysis uses the configured log source.
+- Recovery recommendations operate in DRY_RUN mode.
+- Actual recovery execution is restricted to an explicitly approved isolated test service.
+- Recovery verification does not prove that an action caused an improvement.
+- Calibration and model-based evaluation remain future work.
 
-No processes are terminated, services restarted or machine settings modified by the recovery planner.
+The project prioritises explainability, restricted execution and operator approval.
 
-## 9. Future Enhancements
+## 11. Future Enhancements
 
 - Calibrate anomaly detection using representative telemetry datasets.
-- Evaluate detection using precision, recall and F1-score.
-- Improve trend estimation using larger historical datasets.
+- Evaluate detection performance using precision, recall and F1-score.
+- Improve trend estimation with larger historical datasets.
 - Introduce structured log ingestion.
 - Develop dependency-aware root cause analysis.
 - Improve historical incident similarity analysis.
-- Add secure, policy-controlled recovery execution in an isolated test environment.
+- Extend policy-controlled recovery in isolated environments.
 - Improve recovery audit trails and verification.
+- Explore trained machine-learning models for anomaly detection.
 
-## 10. Research Documentation
+## 12. Research Documentation
 
-Additional project documentation:
+Additional documentation:
 
-- `docs/ARCHITECTURE.md` – System architecture.
-- `docs/TEST_PLAN.md` – Testing strategy.
-- `research/LITERATURE_REVIEW.md` – Research background.
+- `docs/ARCHITECTURE.md` — System architecture.
+- `docs/TEST_PLAN.md` — Testing strategy and test cases.
+- `research/LITERATURE_REVIEW.md` — Research background and related work.
 
 ---
 

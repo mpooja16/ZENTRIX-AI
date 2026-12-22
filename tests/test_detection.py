@@ -12,7 +12,7 @@ def test_detector_returns_valid_result():
     })
 
     assert isinstance(result["is_anomaly"], bool)
-    assert result["model"] == "StatisticalAnomalyDetector"
+    assert result["model"] == "DirectionalStatisticalAnomalyDetector"
     assert result["baseline_type"] == "initial_reference_values"
     assert "anomaly_score" in result
     assert "deviations" in result

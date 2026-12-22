@@ -1,0 +1,284 @@
+# CHAPTER 4
+# SYSTEM DESIGN AND ARCHITECTURE
+
+## 4.1 Introduction
+
+System design defines the architecture, modules, data flow, and interactions of a software application. It provides a structured representation of how the proposed system is developed and operates.
+
+ZENTRIX AI follows a modular architecture consisting of a React-based frontend, a FastAPI backend, monitoring and analysis modules, a recovery management module, and an SQLite database.
+
+The frontend communicates with the backend through REST APIs. The backend collects system metrics, performs anomaly detection and trend analysis, analyses application logs, generates recovery recommendations, and manages approved recovery operations.
+
+## 4.2 Overall System Architecture
+
+The architecture of ZENTRIX AI consists of the following layers:
+
+1. Presentation Layer
+2. API Layer
+3. Monitoring and Analysis Layer
+4. Incident and Recovery Layer
+5. Database Layer
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    A["System Environment"] --> B["Telemetry Collector"]
+    A --> C["Application Log Monitor"]
+
+    B --> D["FastAPI Backend"]
+    C --> D
+
+    D --> E["Anomaly Detection"]
+    D --> F["Trend Analysis"]
+    D --> G["Incident Analysis"]
+
+    E --> G
+    F --> G
+    C --> G
+
+    G --> H["Root Cause Diagnosis"]
+    H --> I["Recovery Planning"]
+
+    I --> J["Recovery Recommendation"]
+    J --> K{"Human Approval"}
+
+    K -->|Approved| L["Recovery Executor"]
+    K -->|Rejected| M["No Execution"]
+
+    L --> N["Dedicated Test Service"]
+    N --> O["Health Verification"]
+
+    D <--> P[("SQLite Database")]
+    D <--> Q["React Frontend"]
+    Q --> R["Overview / Incidents / Analytics / Recovery"]
+```
+
+## 4.3 Description of Architecture Layers
+
+### 4.3.1 Presentation Layer
+
+The presentation layer is developed using React and TypeScript. It provides an interactive dashboard for users.
+
+The dashboard contains four main sections:
+
+- Overview: Displays current system metrics and backend connection status.
+- Incidents: Displays detected incidents and their details.
+- Analytics: Displays system performance information.
+- Recovery: Displays recovery recommendations and execution status.
+
+### 4.3.2 API Layer
+
+The API layer is developed using FastAPI. It acts as the communication interface between the frontend and backend modules.
+
+Important API endpoints include:
+
+| Endpoint | Function |
+|---|---|
+| `/health` | Checks backend availability |
+| `/metrics/current` | Retrieves current system metrics |
+| `/trends/current` | Retrieves trend analysis |
+| `/incidents/analyze` | Analyses the current system state |
+| `/incidents` | Retrieves incident history |
+| `/incidents/{id}` | Retrieves incident details |
+| `/recovery/verify/{id}` | Checks incident-related recovery verification |
+| `/recovery/execute-test-service` | Executes the approved test-service restart |
+| `/calibration/status` | Retrieves detector calibration status |
+
+### 4.3.3 Monitoring and Analysis Layer
+
+This layer collects and analyses system information.
+
+**Telemetry Collector:** Collects CPU, memory, and disk utilization.
+
+**Anomaly Detection:** Uses statistical methods to identify deviations from the established baseline.
+
+**Trend Analysis:** Analyses changes in system resource utilization and identifies warning or critical trends.
+
+**Log Analysis:** Examines application log entries for possible errors.
+
+**Root Cause Diagnosis:** Uses available monitoring and log information to identify probable incident causes.
+
+### 4.3.4 Incident and Recovery Layer
+
+This layer manages detected incidents and recovery recommendations.
+
+The recovery planner generates a recommended action based on incident information. The system uses a DRY_RUN planning approach before execution.
+
+When a user approves the supported operation, the recovery executor restarts the dedicated test service and performs a health check.
+
+### 4.3.5 Database Layer
+
+SQLite is used to store system information and incident records.
+
+The database supports persistent storage of telemetry samples, incidents, detector baselines, and calibration information.
+
+## 4.4 Module Design
+
+ZENTRIX AI consists of the following major modules.
+
+### Module 1 – System Monitoring
+
+This module collects system resource measurements, including CPU utilization, memory utilization, and disk usage.
+
+### Module 2 – Anomaly Detection
+
+This module applies statistical detection techniques to identify unusual resource measurements compared with the established baseline.
+
+### Module 3 – Trend Analysis
+
+This module examines resource utilization patterns and identifies increasing or abnormal trends.
+
+### Module 4 – Log Monitoring
+
+This module examines available application logs and identifies possible error messages.
+
+### Module 5 – Root Cause Diagnosis
+
+This module analyses incident information, telemetry, and logs to determine probable causes.
+
+### Module 6 – Recovery Planning
+
+This module generates recommended recovery actions based on the incident diagnosis. The initial recovery plan is generated without directly executing the action.
+
+### Module 7 – Human Approval and Recovery Execution
+
+This module requires explicit user confirmation before executing the supported test-service restart operation.
+
+### Module 8 – Recovery Verification
+
+This module checks whether the dedicated test service responds successfully after the restart operation.
+
+### Module 9 – Dashboard
+
+This module provides the user interface for system monitoring, incident management, analytics, and recovery operations.
+
+## 4.5 Data Flow Diagram
+
+### Level 0 – Context Diagram
+
+```mermaid
+flowchart LR
+    U["System Operator"] -->|"View metrics, inspect incidents, approve recovery"| Z["ZENTRIX AI System"]
+    Z -->|"Dashboard, diagnosis, recovery status"| U
+    S["System Environment"] -->|"Telemetry and application logs"| Z
+    Z -->|"Approved restart request"| T["Dedicated Test Service"]
+    T -->|"Health response"| Z
+```
+
+### Level 1 – Data Flow Diagram
+
+```mermaid
+flowchart TD
+    A["System Environment"] --> B["Collect Telemetry"]
+    A --> C["Collect Application Logs"]
+
+    B --> D["Analyse System Behaviour"]
+    C --> D
+
+    D --> E["Detect Incidents"]
+    E --> F["Generate Diagnosis"]
+    F --> G["Create Recovery Plan"]
+
+    G --> H{"User Approval"}
+    H -->|Approved| I["Execute Test-Service Restart"]
+    H -->|Rejected| J["Do Not Execute"]
+
+    I --> K["Verify Service Health"]
+    K --> L["Display Recovery Result"]
+
+    E --> M[("SQLite Database")]
+    F --> M
+    G --> M
+    L --> N["React Dashboard"]
+```
+
+## 4.6 Use Case Design
+
+The primary actor of the system is the System Operator.
+
+The operator can:
+
+1. View system metrics.
+2. Monitor backend availability.
+3. View incident history.
+4. Inspect incident details.
+5. View system analytics.
+6. Generate and inspect recovery recommendations.
+7. Approve or reject a recovery operation.
+8. View recovery execution results.
+
+### Use Case Diagram
+
+```mermaid
+flowchart LR
+    A["System Operator"]
+
+    subgraph Z["ZENTRIX AI"]
+        B(["View Dashboard"])
+        C(["Monitor System Metrics"])
+        D(["View Incidents"])
+        E(["Inspect Incident Details"])
+        F(["View Analytics"])
+        G(["View Recovery Plan"])
+        H(["Approve Recovery"])
+        I(["View Recovery Result"])
+    end
+
+    A --> B
+    A --> C
+    A --> D
+    A --> E
+    A --> F
+    A --> G
+    A --> H
+    A --> I
+```
+
+## 4.7 Database Design
+
+ZENTRIX AI uses SQLite for persistent storage.
+
+The database includes the following main tables:
+
+| Table | Purpose |
+|---|---|
+| `incidents` | Stores detected incident records |
+| `telemetry_samples` | Stores collected system measurements |
+| `healthy_telemetry_samples` | Stores approved healthy samples |
+| `calibration_candidates` | Stores samples considered for calibration |
+| `detector_baseline` | Stores detector baseline information |
+
+### Database Description
+
+**Incidents:** Maintains incident information such as timestamps, severity, detection results, and related analysis information.
+
+**Telemetry Samples:** Stores system resource measurements collected during monitoring.
+
+**Healthy Telemetry Samples:** Maintains healthy samples used for detector calibration.
+
+**Calibration Candidates:** Stores candidate samples awaiting calibration decisions.
+
+**Detector Baseline:** Stores baseline statistical information used during anomaly detection.
+
+## 4.8 System Workflow
+
+The overall workflow of ZENTRIX AI is as follows:
+
+1. The system collects CPU, memory, and disk utilization.
+2. Application logs are examined for possible errors.
+3. The collected telemetry is analysed using statistical anomaly detection.
+4. Trend analysis evaluates changes in resource utilization.
+5. Detected incidents are analysed to identify probable causes.
+6. A recovery recommendation is generated.
+7. The recommendation is presented to the system operator.
+8. The operator decides whether to approve the supported recovery operation.
+9. After approval, the dedicated test service is restarted.
+10. The service health is checked.
+11. The result is presented through the dashboard.
+
+## 4.9 Summary
+
+This chapter explained the overall architecture, architecture layers, individual modules, data flow, use case design, database structure, and system workflow of ZENTRIX AI.
+
+The modular architecture separates frontend presentation, backend processing, monitoring, analysis, recovery, and database operations. This provides a structured foundation for implementing and maintaining the proposed software reliability platform.

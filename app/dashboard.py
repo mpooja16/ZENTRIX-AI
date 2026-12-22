@@ -296,21 +296,34 @@ if result:
                 "Application log data is unavailable."
             )
         )
+    # Anomaly Detection
+    st.divider()
+    st.subheader("🔍 Anomaly Detection")
 
-    # Anomaly detection
-    st.subheader("Anomaly Detection")
-    st.write(
-        "Anomaly detected:",
-        detection.get("is_anomaly", False)
+    is_anomaly = detection.get("is_anomaly", False)
+    anomaly_score = detection.get("anomaly_score", 0)
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        if is_anomaly:
+            st.error("Anomalous Behaviour Detected")
+        else:
+            st.success("No Anomaly Detected")
+
+    with col2:
+        st.metric("Anomaly Score", f"{anomaly_score}")
+
+    st.caption(
+        detection.get(
+            "method",
+            "Anomaly detection method information unavailable."
+        )
     )
 
-    st.metric(
-        "Anomaly Score",
-        detection.get("anomaly_score", 0)
-    )
-
-    st.json(detection)
-
+    with st.expander("View Detection Evidence"):
+        st.json(detection)
+        
     # Trend
     st.subheader("Recent Trend Analysis")
 
@@ -424,51 +437,113 @@ if result:
 # --------------------------------------------------
 
 st.divider()
-st.header("Recent Telemetry Trend")
+st.header("📈 Recent Telemetry Trend")
 
 try:
     current_trend = api_get("/trends/current")
 
     risk = current_trend.get("risk_level", "unknown").upper()
 
-    st.write(f"**Risk level:** {risk}")
+    if risk == "HIGH":
+        st.error(f"⚠️ System Risk: {risk}")
+    elif risk == "WARNING":
+        st.warning(f"System Risk: {risk}")
+    elif risk == "LOW":
+        st.success(f"System Risk: {risk}")
+    else:
+        st.info(f"System Risk: {risk}")
 
     if current_trend.get("status") == "insufficient_data":
-        st.info(
-            "Run system analysis at least 3 times to build a trend."
-        )
+        st.info("More telemetry samples are required.")
     else:
         st.write(current_trend.get("message", "Trend available."))
-        st.json(current_trend)
+
+        trend_metrics = current_trend.get("metrics", {})
+
+        metric_columns = st.columns(3)
+
+        metric_names = [
+            ("cpu_percent", "CPU"),
+            ("memory_percent", "Memory"),
+            ("disk_percent", "Disk"),
+        ]
+
+        for column, (key, label) in zip(metric_columns, metric_names):
+            data = trend_metrics.get(key, {})
+
+            latest = data.get("latest_value")
+            change = data.get("change_percentage_points")
+            direction = data.get("direction", "unknown")
+            threshold = data.get("threshold_status", "unknown")
+
+            with column:
+                if latest is not None:
+                    st.metric(
+                        label,
+                        f"{latest:.1f}%",
+                        delta=(
+                            f"{change:+.1f} pp"
+                            if change is not None else None
+                        ),
+                    )
+
+                st.caption(
+                    f"Direction: {direction.title()} | "
+                    f"Threshold: {threshold.title()}"
+                )
 
 except requests.RequestException as exc:
     st.warning(f"Trend information unavailable: {exc}")
+
 
 # --------------------------------------------------
 # INCIDENT HISTORY
 # --------------------------------------------------
 
 st.divider()
-st.header("Recent Incident History")
+st.header("📚 Recent Incident History")
 
 try:
     history = api_get("/incidents")
     incidents = history.get("items", [])
 
     if incidents:
-        for incident in incidents:
-            incident_id = incident.get("incident_id", incident.get("id", "N/A"))
+        st.caption(f"Total incidents displayed: {len(incidents)}")
 
-            with st.expander(
-                f"Incident #{incident_id} | "
-                f"{incident.get('severity', 'Unknown')}"
-            ):
+        table_data = []
+
+        for incident in incidents:
+            table_data.append({
+                "Incident ID": incident.get(
+                    "incident_id", incident.get("id", "N/A")
+                ),
+                "Severity": incident.get("severity", "Unknown").upper(),
+                "Timestamp": incident.get("timestamp", "N/A"),
+                "Primary Cause": incident.get(
+                    "primary_cause", "See details"
+                ),
+            })
+
+        st.dataframe(
+            table_data,
+            use_container_width=True,
+            hide_index=True,
+        )
+
+        st.markdown("**Incident Details & Recovery Verification**")
+
+        for incident in incidents[:5]:
+            incident_id = incident.get(
+                "incident_id", incident.get("id", "N/A")
+            )
+
+            with st.expander(f"Incident #{incident_id}"):
                 st.json(incident)
 
-            if incident_id != "N/A":
+                if incident_id != "N/A":
                     if st.button(
-                        "Verify current recovery status",
-                        key=f"verify_{incident_id}"
+                        "Verify Current Recovery Status",
+                        key=f"verify_{incident_id}",
                     ):
                         try:
                             verification = api_get(
@@ -477,11 +552,42 @@ try:
                             st.json(verification)
                         except requests.RequestException as exc:
                             st.error(str(exc))
+
     else:
         st.info("No incidents recorded yet.")
 
 except requests.RequestException as exc:
     st.warning(f"Unable to load incident history: {exc}")
+# --------------------------------------------------
+# APPROVED TEST SERVICE RECOVERY
+# --------------------------------------------------
+
+st.header("🛡️ Controlled Recovery Execution")
+
+st.warning(
+    "This action restarts only the isolated ZENTRIX test service "
+    "on localhost:8010. It does not restart the ZENTRIX API "
+    "or other system processes."
+)
+
+if st.button("🔄 Approve & Restart Test Service"):
+    try:
+        with st.spinner("Restarting and verifying test service..."):
+            response = requests.post(
+                f"{API_URL}/recovery/execute-test-service",
+                json={"operator_confirmed": True},
+                timeout=25,
+            )
+            response.raise_for_status()
+            recovery_result = response.json()
+
+        if recovery_result.get("status") == "restarted_and_verified":
+            st.success(recovery_result["message"])
+        else:
+            st.warning(recovery_result)
+
+    except requests.RequestException as exc:
+        st.error(f"Recovery execution failed: {exc}")
 
 st.divider()
 

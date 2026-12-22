@@ -1,0 +1,144 @@
+# TABLE OF CONTENTS
+
+| Chapter | Title |
+|---|---|
+| | Abstract |
+| | Acknowledgement |
+| | Declaration |
+| | Certificate |
+| 1 | Introduction |
+| 1.1 | Introduction |
+| 1.2 | Problem Statement |
+| 1.3 | Objectives |
+| 1.4 | Scope of the Project |
+| 1.5 | Existing System |
+| 1.6 | Proposed System |
+| 1.7 | Advantages of the Proposed System |
+| 1.8 | Technology Stack |
+| 1.9 | Organization of the Report |
+| 2 | Literature Survey |
+| 2.1 | Introduction |
+| 2.2 | Review of Existing Literature |
+| 2.3 | Comparative Study |
+| 2.4 | Research Gap |
+| 2.5 | Summary |
+| 2.6 | References |
+| 3 | System Analysis and Requirements |
+| 3.1 | Introduction |
+| 3.2 | Existing System |
+| 3.3 | Proposed System |
+| 3.4 | Functional Requirements |
+| 3.5 | Non-Functional Requirements |
+| 3.6 | Hardware Requirements |
+| 3.7 | Software Requirements |
+| 3.8 | Feasibility Study |
+| 3.9 | Summary |
+| 4 | System Design and Architecture |
+| 4.1 | Introduction |
+| 4.2 | Overall System Architecture |
+| 4.3 | Architecture Layers |
+| 4.4 | Module Design |
+| 4.5 | Data Flow Diagram |
+| 4.6 | Use Case Design |
+| 4.7 | Database Design |
+| 4.8 | System Workflow |
+| 4.9 | Summary |
+| 5 | Implementation and Algorithms |
+| 5.1 | Introduction |
+| 5.2 | Development Environment |
+| 5.3 | Backend Implementation |
+| 5.4 | System Monitoring |
+| 5.5 | Anomaly Detection Algorithm |
+| 5.6 | Trend Analysis |
+| 5.7 | Application Log Analysis |
+| 5.8 | Root Cause Diagnosis |
+| 5.9 | Recovery Planning |
+| 5.10 | Human-Approved Recovery Execution |
+| 5.11 | Recovery Verification |
+| 5.12 | Frontend Implementation |
+| 5.13 | Database Implementation |
+| 5.14 | API Integration |
+| 5.15 | Summary |
+| 6 | Testing and Results |
+| 6.1 | Introduction |
+| 6.2 | Testing Environment |
+| 6.3 | Types of Testing |
+| 6.4 | Test Cases |
+| 6.5 | Backend Testing Results |
+| 6.6 | Frontend Build Results |
+| 6.7 | Recovery Execution Results |
+| 6.8 | Dashboard Results |
+| 6.9 | Result Analysis |
+| 6.10 | Screenshots and Evidence |
+| 6.11 | Summary |
+| 7 | Conclusion and Future Enhancements |
+| 7.1 | Introduction |
+| 7.2 | Conclusion |
+| 7.3 | Project Contributions |
+| 7.4 | Limitations |
+| 7.5 | Future Enhancements |
+| 7.6 | Final Summary |
+| | References |
+
+---
+
+# LIST OF FIGURES
+
+| Figure No. | Figure Title |
+|---|---|
+| 4.1 | Overall System Architecture of ZENTRIX AI |
+| 4.2 | Level 0 Data Flow Diagram |
+| 4.3 | Level 1 Data Flow Diagram |
+| 4.4 | Use Case Diagram |
+| 4.5 | System Workflow |
+| 6.1 | ZENTRIX AI Overview Dashboard |
+| 6.2 | System Resource Monitoring |
+| 6.3 | Incident Management Dashboard |
+| 6.4 | Incident Details and Diagnosis |
+| 6.5 | Analytics Dashboard |
+| 6.6 | Recovery Planning Interface |
+| 6.7 | Recovery Execution Result |
+| 6.8 | Test-Service Health Verification |
+| 6.9 | Backend Testing Output |
+| 6.10 | Frontend Build Output |
+
+---
+
+# LIST OF TABLES
+
+| Table No. | Table Title |
+|---|---|
+| 1.1 | Technology Stack |
+| 2.1 | Comparative Study of Existing Approaches |
+| 3.1 | Functional Requirements |
+| 3.2 | Non-Functional Requirements |
+| 3.3 | Hardware Requirements |
+| 3.4 | Software Requirements |
+| 4.1 | API Endpoint Description |
+| 4.2 | Database Table Description |
+| 5.1 | Development Environment |
+| 5.2 | Resource Warning Thresholds |
+| 5.3 | Resource Critical Thresholds |
+| 6.1 | Testing Environment |
+| 6.2 | Test Cases and Results |
+
+---
+
+# ABBREVIATIONS
+
+| Abbreviation | Expansion |
+|---|---|
+| AI | Artificial Intelligence |
+| API | Application Programming Interface |
+| CPU | Central Processing Unit |
+| DFD | Data Flow Diagram |
+| DRY_RUN | Execution Planning Without Performing the Action |
+| HTTP | Hypertext Transfer Protocol |
+| JSON | JavaScript Object Notation |
+| RCA | Root Cause Analysis |
+| REST | Representational State Transfer |
+| RAM | Random Access Memory |
+| SQL | Structured Query Language |
+| UI | User Interface |
+| UX | User Experience |
+| Z-Score | Standardized Statistical Deviation |

@@ -1,0 +1,101 @@
+# CHAPTER 2
+# LITERATURE SURVEY
+
+## 2.1 Introduction
+
+A literature survey is an important part of research and development. It provides an understanding of existing technologies, research methods, and approaches related to the proposed project.
+
+ZENTRIX AI focuses on software reliability monitoring, statistical anomaly detection, trend analysis, root cause diagnosis, and controlled recovery. This chapter reviews existing research and monitoring technologies related to these areas.
+
+## 2.2 Review of Existing Literature
+
+### 2.2.1 Monitoring Distributed Systems – Google Site Reliability Engineering
+
+Rob Ewaschuk, in the Google Site Reliability Engineering book, explains the importance of monitoring distributed systems. The study discusses collecting system metrics, monitoring application behaviour, creating dashboards, and generating alerts.
+
+It introduces important monitoring signals such as latency, traffic, errors, and resource saturation. It also explains that monitoring should help engineers identify both system symptoms and their possible causes.
+
+**Relevance to ZENTRIX AI:** This work provides the foundation for collecting system telemetry, displaying resource utilization, and identifying abnormal system behaviour.
+
+### 2.2.2 Prometheus – Monitoring and Alerting Toolkit
+
+Prometheus is an open-source monitoring and alerting toolkit that collects and stores numerical measurements as time-series data. It supports metric collection, querying, recording rules, and alert generation.
+
+The system is widely used for monitoring applications and infrastructure. Its time-series approach helps engineers understand system behaviour over time.
+
+**Relevance to ZENTRIX AI:** Prometheus demonstrates the importance of continuous metric collection and time-based monitoring. ZENTRIX AI applies a similar monitoring concept through its telemetry collection and historical performance analysis.
+
+### 2.2.3 Anomaly Detection and Failure Root Cause Analysis in Microservice-Based Cloud Applications – Soldani and Brogi (2022)
+
+Jacopo Soldani and Antonio Brogi presented a survey of anomaly detection and root cause analysis techniques for microservice-based cloud applications in ACM Computing Surveys.
+
+The study discusses how complex service interactions make it difficult to identify failures and their underlying causes. It reviews techniques that use abnormal system behaviour, application logs, and monitored performance data to detect and investigate failures.
+
+**Relevance to ZENTRIX AI:** This research supports the integration of anomaly detection, log analysis, and root cause diagnosis into a unified reliability monitoring workflow.
+
+### 2.2.4 Advances in Time-Series Anomaly Detection – Paparrizos et al. (2025)
+
+John Paparrizos and co-authors presented research on time-series anomaly detection at the ACM SIGKDD 2025 conference.
+
+The work reviews traditional statistical approaches and modern machine learning techniques. It also discusses evaluation methods, benchmarks, and challenges in selecting suitable anomaly detection algorithms.
+
+The research highlights that no single anomaly detection method is suitable for every time-series problem.
+
+**Relevance to ZENTRIX AI:** This research supports the use of statistical anomaly detection for identifying unusual patterns in system resource measurements.
+
+### 2.2.5 Anomaly Detection and Root-Cause Identification in Microservices – Barata et al. (2026)
+
+Barata and co-authors published a survey in 2026 covering anomaly detection and root cause identification in microservice environments.
+
+The study reviews different approaches based on monitoring data, statistical inference, machine learning, and trace-based analysis. It also discusses challenges involving scalability, explainability, and real-time applicability.
+
+**Relevance to ZENTRIX AI:** This work highlights the importance of combining detection and diagnosis while keeping results understandable and useful for system operators.
+
+## 2.3 Comparative Study of Existing Approaches
+
+| Approach | Main Function | Limitation |
+|---|---|---|
+| Traditional threshold monitoring | Identifies values beyond fixed limits | May not identify unusual patterns within normal limits |
+| Prometheus | Collects and stores time-series metrics | Does not independently provide a complete recovery workflow |
+| Statistical anomaly detection | Identifies deviations from expected behaviour | Depends on baseline quality and statistical assumptions |
+| Root cause analysis techniques | Investigate possible causes of failures | Complex systems may require multiple data sources |
+| Automated recovery tools | Execute predefined recovery actions | Unsafe automation may require additional approval and verification |
+
+## 2.4 Research Gap
+
+The reviewed literature demonstrates that monitoring, anomaly detection, and root cause analysis are important for improving software reliability.
+
+However, these capabilities are often implemented as separate components. A monitoring system may identify an abnormal condition without providing an integrated process for diagnosis, recovery recommendation, approval, and verification.
+
+The proposed ZENTRIX AI addresses this integration requirement by combining the following stages:
+
+1. System resource monitoring.
+2. Statistical anomaly detection.
+3. Performance trend analysis.
+4. Application log analysis.
+5. Probable root cause diagnosis.
+6. Recovery recommendation generation.
+7. Human-approved recovery execution.
+8. Post-recovery health verification.
+
+The project focuses on integrating these stages into a single web-based application.
+
+## 2.5 Summary
+
+The literature survey establishes the importance of monitoring, time-series analysis, anomaly detection, and root cause diagnosis in modern software systems.
+
+Existing research provides the theoretical foundation for the proposed system. ZENTRIX AI uses these concepts to develop an integrated software reliability monitoring prototype with controlled recovery and health verification.
+
+The proposed approach aims to improve the incident investigation workflow while maintaining human control over recovery operations.
+
+## 2.6 References
+
+[1] R. Ewaschuk, "Monitoring Distributed Systems," Site Reliability Engineering, Google. Available: https://sre.google/sre-book/monitoring-distributed-systems/
+
+[2] Prometheus Authors, "Overview," Prometheus Documentation. Available: https://prometheus.io/docs/introduction/overview/
+
+[3] J. Soldani and A. Brogi, "Anomaly Detection and Failure Root Cause Analysis in (Micro) Service-Based Cloud Applications: A Survey," ACM Computing Surveys, vol. 55, no. 3, 2022. DOI: 10.1145/3501297.
+
+[4] J. Paparrizos, P. Boniol, Q. Liu, and T. Palpanas, "Advances in Time-Series Anomaly Detection: Algorithms, Benchmarks, and Evaluation Measures," Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining, 2025. DOI: 10.1145/3711896.3736565.
+
+[5] L. M. Barata et al., "Anomaly Detection and Root-Cause Identification in Microservices: A Survey," Cluster Computing, 2026. DOI: 10.1007/s10586-026-06095-9.

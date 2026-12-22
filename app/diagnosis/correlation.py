@@ -1,8 +1,7 @@
 
-"""Evidence correlation engine for ZENTRIX AI.
+"""Cross-layer evidence correlation for ZENTRIX AI.
 
-Identifies co-occurring infrastructure and application signals.
-Co-occurrence does not prove causality.
+Identifies co-occurring signals, not proven causality.
 """
 
 
@@ -10,7 +9,13 @@ def correlate_evidence(
     metrics: dict,
     trend: dict,
     log_analysis: dict,
+    detection: dict | None = None,
 ) -> dict:
+
+    detection = detection or {}
+
+    feature_status = detection.get("feature_status", {})
+    rising = trend.get("rising_metrics", [])
 
     correlations = []
 
@@ -20,27 +25,40 @@ def correlate_evidence(
 
     errors = int(log_analysis.get("error_count", 0))
     warnings = int(log_analysis.get("warning_count", 0))
-    rising = trend.get("rising_metrics", [])
 
-    if memory >= 85 and errors > 0:
+    def abnormal(metric):
+        status = feature_status.get(metric, {}).get("status")
+
+        if status is not None:
+            return status in {"warning", "anomaly", "critical"}
+
+        # Backward-compatible fallback.
+        thresholds = {
+            "cpu_percent": 85,
+            "memory_percent": 85,
+            "disk_percent": 90,
+        }
+        return float(metrics.get(metric, 0)) >= thresholds[metric]
+
+    if abnormal("memory_percent") and errors > 0:
         correlations.append({
-            "signals": ["High memory utilisation", "Application errors"],
+            "signals": ["Abnormal memory utilisation", "Application errors"],
             "observation": (
-                "High memory utilisation and application errors "
+                "Abnormal memory utilisation and application errors "
                 "were observed in the same analysis."
             ),
             "relationship": "co_occurrence",
             "investigation": (
-                "Inspect memory-consuming processes and database "
-                "connection behaviour."
+                "Inspect memory-consuming processes, possible memory leaks "
+                "and database connection behaviour."
             ),
         })
 
-    if cpu >= 85 and warnings > 0:
+    if abnormal("cpu_percent") and warnings > 0:
         correlations.append({
-            "signals": ["High CPU utilisation", "Application warnings"],
+            "signals": ["Abnormal CPU utilisation", "Application warnings"],
             "observation": (
-                "High CPU utilisation and application warnings "
+                "Abnormal CPU utilisation and application warnings "
                 "were observed together."
             ),
             "relationship": "co_occurrence",
@@ -49,17 +67,16 @@ def correlate_evidence(
             ),
         })
 
-    if disk >= 90 and errors > 0:
+    if abnormal("disk_percent") and errors > 0:
         correlations.append({
-            "signals": ["High disk utilisation", "Application errors"],
+            "signals": ["Abnormal disk utilisation", "Application errors"],
             "observation": (
-                "High disk utilisation and application errors "
+                "Abnormal disk utilisation and application errors "
                 "were observed together."
             ),
             "relationship": "co_occurrence",
             "investigation": (
-                "Inspect available disk space and application "
-                "write operations."
+                "Inspect available disk space and application write operations."
             ),
         })
 
@@ -70,8 +87,8 @@ def correlate_evidence(
                 "Application errors",
             ],
             "observation": (
-                "Resource usage is increasing while application "
-                "errors are present."
+                "Resource usage is increasing while application errors "
+                "are present."
             ),
             "relationship": "co_occurrence",
             "investigation": (
@@ -86,7 +103,7 @@ def correlate_evidence(
         "correlation_count": len(correlations),
         "correlations": correlations,
         "method": (
-            "Rule-based cross-layer evidence correlation; "
+            "Detector-informed rule-based cross-layer evidence correlation; "
             "co-occurrence does not establish causality."
         ),
     }

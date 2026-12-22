@@ -1,0 +1,193 @@
+# CHAPTER 6
+# TESTING AND RESULTS
+
+## 6.1 Introduction
+
+Software testing is an important phase of software development. It is performed to verify whether the developed application functions according to its requirements.
+
+ZENTRIX AI is tested to evaluate its system monitoring, anomaly detection, trend analysis, incident management, recovery planning, and recovery execution functionalities.
+
+Testing is performed on the backend APIs, frontend dashboard, database operations, and controlled recovery workflow.
+
+## 6.2 Testing Environment
+
+The following environment is used for testing:
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| Programming Language | Python 3.12 |
+| Backend Framework | FastAPI |
+| Frontend Framework | React |
+| Frontend Language | TypeScript |
+| Database | SQLite |
+| Backend Port | 8001 |
+| Frontend Port | 5173 |
+| Test Service Port | 8010 |
+| Testing Framework | Pytest |
+
+## 6.3 Types of Testing
+
+### 6.3.1 Unit Testing
+
+Unit testing verifies individual backend components independently.
+
+The tests cover important functions related to system monitoring, anomaly detection, trend analysis, incident processing, and recovery operations.
+
+### 6.3.2 Integration Testing
+
+Integration testing verifies the communication between different modules.
+
+The frontend communicates with the FastAPI backend through REST APIs. The backend interacts with the monitoring, analysis, recovery, and database modules.
+
+### 6.3.3 Functional Testing
+
+Functional testing verifies whether the application performs its expected operations.
+
+The major functionalities tested include system monitoring, incident retrieval, incident analysis, recovery planning, and controlled recovery execution.
+
+### 6.3.4 API Testing
+
+API testing verifies whether the backend endpoints return the expected responses.
+
+Important endpoints include:
+
+- `/health`
+- `/metrics/current`
+- `/trends/current`
+- `/incidents`
+- `/incidents/analyze`
+- `/recovery/execute-test-service`
+
+### 6.3.5 Frontend Testing
+
+Frontend testing verifies that the dashboard pages load correctly and display the information received from the backend.
+
+The Overview, Incidents, Analytics, and Recovery pages are checked.
+
+## 6.4 Test Cases
+
+| Test ID | Test Scenario | Expected Result | Status |
+|---|---|---|---|
+| TC01 | Check backend health | Backend returns healthy status | Pass |
+| TC02 | Retrieve current metrics | CPU, memory, and disk values are returned | Pass |
+| TC03 | Retrieve trend information | Trend analysis response is returned | Pass |
+| TC04 | Retrieve incident history | Incident records are displayed | Pass |
+| TC05 | Retrieve incident details | Selected incident information is displayed | Pass |
+| TC06 | Execute anomaly detection tests | Detection test cases execute successfully | Pass |
+| TC07 | Generate recovery plan | Recovery recommendation is generated | Pass |
+| TC08 | Build React frontend | Production build completes successfully | Pass |
+| TC09 | Execute approved test-service recovery | Dedicated test service restarts | Pass |
+| TC10 | Verify test-service health | Service health check succeeds after restart | Pass |
+
+*Note: These results reflect the tests already reported as successful during development. Add additional test cases only after executing them.*
+
+## 6.5 Backend Testing Results
+
+The backend was tested using the Pytest testing framework.
+
+The following command was executed:
+
+```powershell
+python -m pytest -q
+```
+
+The recorded test result was:
+
+```text
+16 passed, 3 warnings in 1.20s
+```
+
+All 16 backend tests passed successfully.
+
+Three warnings were reported during testing. They were related to framework deprecation and testing-library compatibility and did not cause test failures.
+
+## 6.6 Frontend Build Results
+
+The React frontend was tested using the production build command:
+
+```powershell
+cd frontend
+npm run build
+```
+
+The recorded build output included:
+
+```text
+✓ 2294 modules transformed.
+✓ built in 2.36s
+```
+
+The frontend production build completed successfully.
+
+## 6.7 Recovery Execution Results
+
+The recovery functionality was tested using the dedicated test service.
+
+The backend received an approved recovery request with explicit confirmation.
+
+The recovery executor restarted the dedicated test service and performed a health check.
+
+The successful response included:
+
+```text
+executed: True
+status: restarted_and_verified
+```
+
+This confirms that the supported test-service restart and health verification workflow completed successfully during testing.
+
+## 6.8 Dashboard Results
+
+The frontend dashboard was tested through the web browser.
+
+The following pages were checked:
+
+### 6.8.1 Overview
+
+The Overview page displayed backend connection status and current CPU, memory, and disk measurements.
+
+### 6.8.2 Incidents
+
+The Incidents page displayed incident records, severity information, search, filtering, and incident details.
+
+### 6.8.3 Analytics
+
+The Analytics page displayed system performance information.
+
+### 6.8.4 Recovery
+
+The Recovery page displayed recovery recommendations, execution mode, user approval controls, and recovery results.
+
+## 6.9 Result Analysis
+
+The testing results demonstrate that the main implemented components of ZENTRIX AI operate successfully.
+
+The backend test suite completed with all recorded tests passing. The React frontend production build also completed successfully.
+
+The controlled recovery test demonstrated that the application could restart its dedicated test service and verify its health.
+
+The dashboard provided a centralized interface for monitoring system information, viewing incidents, analysing performance, and managing supported recovery operations.
+
+## 6.10 Screenshots and Evidence
+
+The following screenshots should be included in the final project report:
+
+1. ZENTRIX AI Overview dashboard.
+2. Current CPU, memory, and disk measurements.
+3. Incident history page.
+4. Incident details and diagnosis.
+5. Analytics dashboard.
+6. Recovery recommendation page.
+7. Recovery execution success message.
+8. Test-service health verification.
+9. Backend Pytest success output.
+10. Frontend production build success output.
+
+Each screenshot should have a figure number and a descriptive caption.
+
+## 6.11 Summary
+
+This chapter presented the testing environment, testing methods, test cases, backend testing results, frontend build results, recovery execution results, and dashboard observations.
+
+The recorded results demonstrate that the implemented ZENTRIX AI prototype successfully performs its tested monitoring, incident management, dashboard, and controlled recovery operations.

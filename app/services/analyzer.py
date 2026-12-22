@@ -1,6 +1,8 @@
 ﻿
 """Orchestrates monitoring, log analysis, detection, diagnosis and recovery."""
 
+import logging
+
 from app.monitoring.collector import collect_metrics
 from app.detection.anomaly import AnomalyDetector
 from app.diagnosis.engine import diagnose
@@ -15,18 +17,45 @@ from app.storage.database import (
     get_telemetry_history,
     get_incident_history,
 )
-
 from app.diagnosis.historical import compare_historical_incidents
+
 
 _detector = AnomalyDetector()
 
+# Configure application logging.
 LOG_FILE = DATA_DIR / "logs" / "application.log"
+LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+logger = logging.getLogger("zentrix.application")
+logger.setLevel(logging.INFO)
+logger.propagate = False
+
+if not any(
+    getattr(handler, "baseFilename", None) == str(LOG_FILE.resolve())
+    for handler in logger.handlers
+):
+    file_handler = logging.FileHandler(LOG_FILE, encoding="utf-8")
+    file_handler.setFormatter(
+        logging.Formatter(
+            "%(asctime)s | %(levelname)s | %(message)s"
+        )
+    )
+    logger.addHandler(file_handler)
 
 
 def analyze_current_system() -> dict:
+    logger.info("System analysis started.")
+
     # 1. Collect live host metrics.
     metrics = collect_metrics()
     save_telemetry(metrics)
+
+    logger.info(
+        "Telemetry collected: CPU=%.1f%%, Memory=%.1f%%, Disk=%.1f%%",
+        metrics["cpu_percent"],
+        metrics["memory_percent"],
+        metrics["disk_percent"],
+    )
 
     # 2. Collect and analyse application logs.
     log_collection = collect_logs(str(LOG_FILE))
@@ -46,6 +75,7 @@ def analyze_current_system() -> dict:
         trend,
         log_analysis=log_analysis,
     )
+
     # 6. Compare with previous incidents.
     historical_incidents = get_incident_history(limit=50)
 
@@ -62,7 +92,8 @@ def analyze_current_system() -> dict:
         current_snapshot,
         historical_incidents,
     )
-    # 6. Generate a safe recovery plan.
+
+    # 7. Generate a safe recovery plan.
     recovery = plan_recovery(diagnosis)
 
     payload = {
@@ -81,4 +112,10 @@ def analyze_current_system() -> dict:
     }
 
     payload["incident_id"] = save_incident(payload)
+
+    logger.info(
+        "System analysis completed. Incident ID: %s",
+        payload["incident_id"],
+    )
+
     return payload

@@ -1,0 +1,250 @@
+# CHAPTER 5
+# IMPLEMENTATION AND ALGORITHMS
+
+## 5.1 Introduction
+
+Implementation is the process of converting the system design into a working software application.
+
+ZENTRIX AI is implemented as a web-based software reliability monitoring platform. The backend is developed using Python and FastAPI, while the frontend is developed using React and TypeScript. SQLite is used for persistent data storage.
+
+The implementation integrates system monitoring, statistical anomaly detection, trend analysis, log analysis, incident diagnosis, recovery planning, and human-approved recovery execution.
+
+## 5.2 Development Environment
+
+The project is developed using the following technologies:
+
+| Technology | Application |
+|---|---|
+| Python 3.12 | Backend programming |
+| FastAPI | Backend REST API |
+| React | Frontend development |
+| TypeScript | Frontend programming |
+| Vite | Frontend development and build |
+| SQLite | Database management |
+| Axios | API communication |
+| Recharts | Data visualization |
+| Lucide React | Dashboard icons |
+| Visual Studio Code | Development environment |
+
+## 5.3 Backend Implementation
+
+The backend is developed using FastAPI. It handles system monitoring, analysis operations, incident management, database communication, and recovery execution.
+
+The backend exposes REST API endpoints that allow the frontend to retrieve system information and perform supported operations.
+
+The major backend functions include:
+
+1. Collecting system telemetry.
+2. Analysing current system measurements.
+3. Detecting anomalies.
+4. Analysing performance trends.
+5. Examining application logs.
+6. Generating incident diagnosis.
+7. Creating recovery recommendations.
+8. Managing recovery execution and verification.
+
+## 5.4 System Monitoring Implementation
+
+The monitoring module collects important system resource measurements.
+
+The primary monitored parameters are:
+
+- CPU utilization percentage.
+- Memory utilization percentage.
+- Disk utilization percentage.
+
+These measurements help identify resource-related performance problems.
+
+The collected values are provided to the analysis modules and stored for historical monitoring and incident investigation.
+
+## 5.5 Anomaly Detection Algorithm
+
+ZENTRIX AI uses a statistical anomaly detection approach to identify unusual system resource measurements.
+
+The detector compares current measurements with established baseline statistics.
+
+The Z-score is calculated using:
+
+\[
+Z = \frac{X-\mu}{\sigma}
+\]
+
+Where:
+
+- \(X\) = Current resource measurement.
+- \(\mu\) = Baseline mean.
+- \(\sigma\) = Baseline standard deviation.
+- \(Z\) = Standardized deviation from the baseline.
+
+The system uses configured thresholds to identify abnormal behaviour.
+
+The current detector configuration includes:
+
+- Anomaly threshold: Z-score greater than or equal to 2.5.
+- Warning threshold: Z-score greater than or equal to 2.0.
+
+These thresholds are used along with resource-specific critical limits and other detection conditions.
+
+### Algorithm Steps
+
+1. Collect current system measurements.
+2. Retrieve the corresponding baseline mean and standard deviation.
+3. Calculate the Z-score.
+4. Compare the score with configured thresholds.
+5. Identify the abnormal measurement, if any.
+6. Generate the detection result.
+7. Pass the result to incident analysis.
+
+## 5.6 Trend Analysis Implementation
+
+Trend analysis examines changes in resource utilization over time.
+
+It helps identify increasing resource usage before the system reaches a critical condition.
+
+The configured warning thresholds are:
+
+| Resource | Warning Threshold |
+|---|---:|
+| CPU | 75% |
+| Memory | 80% |
+| Disk | 80% |
+
+The configured critical thresholds are:
+
+| Resource | Critical Threshold |
+|---|---:|
+| CPU | 90% |
+| Memory | 92% |
+| Disk | 95% |
+
+The system also considers an increase of approximately five percentage points when evaluating rising resource trends.
+
+The trend analysis result is used during incident analysis and displayed through the dashboard.
+
+## 5.7 Application Log Analysis
+
+The log monitoring module examines available application log entries to identify possible errors and abnormal application behaviour.
+
+Log information provides additional context during incident investigation.
+
+The analysis results can be considered along with telemetry and trend information when determining probable incident causes.
+
+## 5.8 Root Cause Diagnosis
+
+The diagnosis module analyses available information to identify the probable cause of an incident.
+
+The inputs may include:
+
+- Current system resource measurements.
+- Anomaly detection results.
+- Trend analysis results.
+- Application log information.
+- Historical incident information.
+
+Based on the available evidence, the system generates a diagnosis and identifies the primary issue.
+
+For example, when memory utilization becomes unusually high, the system may identify memory utilization as the primary cause and recommend investigating memory-consuming processes.
+
+The diagnosis is a probable explanation based on available system information, not a guarantee of the exact underlying cause.
+
+## 5.9 Recovery Planning Implementation
+
+The recovery planning module generates recommended actions based on the incident diagnosis.
+
+Initially, the system creates a recovery plan in DRY_RUN mode. This means the system presents the recommended action without automatically executing it.
+
+The recovery plan contains:
+
+1. Incident severity.
+2. Primary probable cause.
+3. Recommended action.
+4. Execution mode.
+5. Approval requirement.
+6. Safety information.
+
+This approach helps prevent unintended recovery operations.
+
+## 5.10 Human-Approved Recovery Execution
+
+The recovery executor supports controlled restart testing of a dedicated test service.
+
+The execution process follows these steps:
+
+1. Display the recovery recommendation.
+2. Request explicit user confirmation.
+3. Send the approval request to the backend.
+4. Validate the recovery request.
+5. Restart the dedicated test service.
+6. Check whether the service responds successfully.
+7. Return the execution result to the frontend.
+
+The supported recovery operation is restricted to the project's dedicated test service. It does not automatically restart arbitrary applications or production services.
+
+## 5.11 Recovery Verification
+
+After the test-service restart, the recovery executor checks the service health endpoint.
+
+If the service responds successfully, the operation is reported as restarted and verified.
+
+If the service fails to respond, the operation is reported as unsuccessful.
+
+This process helps determine whether the supported recovery operation completed successfully.
+
+## 5.12 Frontend Implementation
+
+The frontend is developed using React and TypeScript.
+
+It provides an interactive dashboard for displaying system information and interacting with backend services.
+
+The frontend contains four main pages.
+
+### 5.12.1 Overview Page
+
+The Overview page displays current system resource measurements and backend connection status.
+
+### 5.12.2 Incidents Page
+
+The Incidents page displays incident history, severity information, and detailed incident analysis.
+
+It also supports searching and filtering incident records.
+
+### 5.12.3 Analytics Page
+
+The Analytics page presents system performance information and resource utilization trends.
+
+### 5.12.4 Recovery Page
+
+The Recovery page displays recovery recommendations, execution mode, approval requirements, and recovery results.
+
+It also provides the interface for approving and executing the supported test-service restart.
+
+## 5.13 Database Implementation
+
+SQLite is used to maintain persistent application data.
+
+The database stores incident records, telemetry samples, healthy telemetry samples, calibration candidates, and detector baseline information.
+
+Persistent storage allows the application to retrieve historical incident information and maintain detector calibration data.
+
+## 5.14 API Integration
+
+The frontend communicates with the backend through REST API requests.
+
+Axios is used for HTTP communication.
+
+The API integration supports:
+
+- Retrieving backend health status.
+- Fetching current system metrics.
+- Retrieving trend information.
+- Fetching incident history.
+- Retrieving incident details.
+- Triggering incident analysis.
+- Retrieving recovery information.
+- Executing approved test-service recovery.
+
+## 5.15 Summary
+
+This chapter explained the implementation of ZENTRIX AI, including system monitoring, statistical anomaly detection, trend analysis, log analysis, root cause diagnosis, recovery planning, human approval, recovery verification, frontend development, database management, and API integration.
+
+The implemented system combines these components into a unified web-based software reliability monitoring and controlled recovery application.

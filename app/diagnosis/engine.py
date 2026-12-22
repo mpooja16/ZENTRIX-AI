@@ -32,30 +32,43 @@ def diagnose(
     trend = trend or {}
     log_analysis = log_analysis or {}
 
-    # 1. Cross-layer evidence correlation.
     correlation = correlate_evidence(
-        metrics,
-        trend,
-        log_analysis,
-    )
+    metrics,
+    trend,
+    log_analysis,
+    detection,
+)
 
     deviations = detection.get("deviations", {})
+    feature_status = detection.get("feature_status", {})
     rising = trend.get("rising_metrics", [])
 
     evidence = {}
     causes = []
     scores = {}
 
-    # 2. Analyse infrastructure metrics.
+    # Infrastructure evidence.
     for key, config in METRICS.items():
         value = float(metrics.get(key, 0))
         deviation = float(deviations.get(key, 0))
 
-        threshold_exceeded = value >= config["warning"]
-        is_critical = value >= config["critical"]
+        # Use detector classification when available.
+        detector_status = feature_status.get(key, {}).get("status")
+
+        if detector_status is not None:
+            threshold_exceeded = detector_status in {
+                "warning", "anomaly", "critical"
+            }
+            is_critical = detector_status == "critical"
+        else:
+            # Backward-compatible fallback.
+            threshold_exceeded = value >= config["warning"]
+            is_critical = value >= config["critical"]
+
         is_rising = key in rising
 
-        score = deviation
+        # Negative deviations should not increase resource-risk scores.
+        score = max(0.0, deviation)
 
         if threshold_exceeded:
             score += 2.0
@@ -70,6 +83,7 @@ def diagnose(
             "anomaly_deviation": round(deviation, 3),
             "threshold_exceeded": threshold_exceeded,
             "critical": is_critical,
+            "detector_status": detector_status or "legacy",
             "trend": "rising" if is_rising else "stable_or_falling",
             "contribution_score": round(score, 3),
         }
@@ -80,7 +94,8 @@ def diagnose(
             )
         elif threshold_exceeded:
             causes.append(
-                f"{config['label']} is above the warning threshold ({value:.1f}%)."
+                f"{config['label']} has been classified as abnormal "
+                f"by the anomaly detector ({value:.1f}%)."
             )
 
         if is_rising:
@@ -88,7 +103,7 @@ def diagnose(
                 f"{config['label']} is increasing in recent telemetry."
             )
 
-    # 3. Analyse application log evidence.
+    # Application log evidence.
     error_count = int(log_analysis.get("error_count", 0))
     warning_count = int(log_analysis.get("warning_count", 0))
     recurring_errors = log_analysis.get("recurring_errors", [])
@@ -115,11 +130,11 @@ def diagnose(
             f"{len(recurring_errors)} recurring application error pattern(s) detected."
         )
 
-    # 4. Add correlation findings to the diagnosis.
+    # Evidence correlations.
     for item in correlation["correlations"]:
         causes.append(item["observation"])
 
-    # 5. Rank infrastructure and application evidence.
+    # Rank probable causes.
     primary_key = max(scores, key=scores.get)
     primary_score = scores[primary_key]
     total_score = sum(scores.values())
@@ -154,9 +169,10 @@ def diagnose(
         confidence = 0.0
         recommendation = "Continue monitoring and collect more evidence."
 
-    # 6. Determine severity.
-    critical_found = any(
-        evidence[key]["critical"] for key in METRICS
+    # Determine incident severity.
+    critical_found = (
+        any(evidence[key]["critical"] for key in METRICS)
+        or detection.get("severity") == "critical"
     )
 
     if critical_found or log_analysis.get("severity") == "critical":
@@ -203,8 +219,6 @@ def diagnose(
             "Infrastructure and application causes are ranked using "
             "heuristic scores. Application log analysis uses keyword rules. "
             "Evidence correlation identifies co-occurring signals, not proven "
-            "causality. The system does not yet correlate distributed traces, "
-            "service dependencies or causal event sequences. Confidence is "
-            "not a calibrated probability."
+            "causality. Confidence is not a calibrated probability."
         ),
     }

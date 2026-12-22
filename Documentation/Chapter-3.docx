@@ -1,0 +1,182 @@
+# CHAPTER 3
+# SYSTEM ANALYSIS AND REQUIREMENTS
+
+## 3.1 Introduction
+
+System analysis is the process of studying the requirements, components, and operations of a proposed system. It helps identify the limitations of existing approaches and define the requirements of the new system.
+
+ZENTRIX AI is designed to monitor software system performance, detect abnormal behaviour, analyse possible causes, and recommend controlled recovery actions.
+
+This chapter explains the existing system, proposed system, functional requirements, non-functional requirements, hardware requirements, software requirements, and feasibility analysis.
+
+## 3.2 Existing System
+
+Traditional system monitoring applications collect system metrics such as CPU utilization, memory utilization, and disk usage. They generally use predefined thresholds to identify resource-related problems.
+
+When an abnormal condition occurs, administrators may need to manually inspect logs, investigate system performance, identify the cause, and perform recovery operations.
+
+### Limitations of the Existing System
+
+1. Dependence on predefined thresholds.
+2. Limited identification of unusual system behaviour.
+3. Manual investigation of incidents.
+4. Difficulty in identifying probable root causes.
+5. Separate tools for monitoring and recovery.
+6. Limited integration of recovery verification.
+
+## 3.3 Proposed System
+
+ZENTRIX AI provides an integrated platform for system monitoring, anomaly detection, incident diagnosis, and controlled recovery.
+
+The application collects system telemetry and analyses the collected measurements using statistical anomaly detection and trend analysis.
+
+When an incident is detected, the system analyses available information and generates a recovery recommendation. The recovery operation requires explicit human approval.
+
+The system supports controlled restart testing of a dedicated test service and verifies its health after execution.
+
+### Advantages of the Proposed System
+
+1. Continuous system resource monitoring.
+2. Statistical anomaly detection.
+3. Performance trend analysis.
+4. Application log analysis.
+5. Probable root cause diagnosis.
+6. Recovery recommendation generation.
+7. Human-approved recovery execution.
+8. Post-recovery health verification.
+9. Centralized web dashboard.
+
+## 3.4 Functional Requirements
+
+Functional requirements describe the operations that the system must perform.
+
+### FR1 – System Monitoring
+
+The system shall collect CPU utilization, memory utilization, and disk usage.
+
+### FR2 – Anomaly Detection
+
+The system shall analyse collected telemetry and identify abnormal system behaviour using statistical methods.
+
+### FR3 – Trend Analysis
+
+The system shall analyse resource utilization trends and identify warning or critical conditions.
+
+### FR4 – Incident Management
+
+The system shall create and store incident records and allow users to view incident history.
+
+### FR5 – Log Analysis
+
+The system shall examine available application logs for possible error conditions.
+
+### FR6 – Root Cause Diagnosis
+
+The system shall analyse available monitoring and log information to identify probable causes of incidents.
+
+### FR7 – Recovery Planning
+
+The system shall generate recommended recovery actions based on the detected incident.
+
+### FR8 – Human Approval
+
+The system shall require user confirmation before executing the supported recovery operation.
+
+### FR9 – Recovery Execution
+
+The system shall perform the supported restart operation on the dedicated test service after approval.
+
+### FR10 – Recovery Verification
+
+The system shall check the health of the test service after the recovery operation.
+
+### FR11 – Dashboard
+
+The system shall display monitoring information, incidents, analytics, and recovery details through a web interface.
+
+## 3.5 Non-Functional Requirements
+
+Non-functional requirements describe the quality and operational characteristics of the system.
+
+### 1. Performance
+
+The application should collect and display system metrics efficiently without unnecessary processing delays.
+
+### 2. Reliability
+
+The system should handle monitoring and incident analysis operations consistently.
+
+### 3. Usability
+
+The dashboard should provide a simple and understandable interface.
+
+### 4. Security
+
+Recovery operations should require explicit user confirmation and should be restricted to the supported test service.
+
+### 5. Maintainability
+
+The application should use modular components so that individual modules can be updated and maintained.
+
+### 6. Scalability
+
+The architecture should allow additional monitoring metrics, detection methods, and recovery capabilities to be added in future versions.
+
+### 7. Compatibility
+
+The application should operate in a supported Python and Node.js development environment.
+
+## 3.6 Hardware Requirements
+
+| Component | Minimum Requirement |
+|---|---|
+| Processor | Intel Core i3 or equivalent |
+| RAM | 8 GB |
+| Storage | 10 GB free space |
+| Display | Standard monitor |
+| Network | Localhost connectivity |
+
+## 3.7 Software Requirements
+
+| Software | Purpose |
+|---|---|
+| Windows 10/11 | Operating system |
+| Python 3.12 | Backend development |
+| FastAPI | REST API development |
+| React | Frontend development |
+| TypeScript | Frontend programming |
+| Vite | Frontend build tool |
+| SQLite | Database |
+| Node.js | Frontend runtime and development |
+| Visual Studio Code | Development environment |
+| Web Browser | Application access |
+
+## 3.8 Feasibility Study
+
+A feasibility study evaluates whether the proposed system can be developed and operated successfully.
+
+### 3.8.1 Technical Feasibility
+
+The project uses available open-source technologies such as Python, FastAPI, React, TypeScript, and SQLite. These technologies support the required monitoring, data processing, API communication, and dashboard development.
+
+Therefore, the proposed system is technically feasible.
+
+### 3.8.2 Economic Feasibility
+
+The project uses open-source development tools and software libraries. It does not require specialized hardware or paid software licenses for its basic implementation.
+
+Therefore, the development cost is relatively low.
+
+### 3.8.3 Operational Feasibility
+
+The system provides a web-based dashboard with separate sections for monitoring, incidents, analytics, and recovery.
+
+Users can understand system conditions through the dashboard and approve supported recovery operations.
+
+Therefore, the proposed system is operationally feasible.
+
+## 3.9 Summary
+
+This chapter described the existing system, proposed system, functional requirements, non-functional requirements, hardware and software requirements, and feasibility analysis.
+
+The analysis establishes the foundation for the design and implementation of ZENTRIX AI.
