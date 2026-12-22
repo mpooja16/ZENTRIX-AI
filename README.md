@@ -102,17 +102,16 @@ flowchart TD
 ## 5. Dashboard Preview
 
 ### Overview
-![ZENTRIX AI Overview](screenshots/overview.png)
+![ZENTRIX AI Overview](screenshots/Overview.png)
 
 ### Incident Management
-![ZENTRIX AI Incidents](screenshots/incidents.png)
+![ZENTRIX AI Incidents](screenshots/Incident.png)
 
 ### Analytics
-![ZENTRIX AI Analytics](screenshots/analytics.png)
+![ZENTRIX AI Analytics](screenshots/Analytics.png)
 
 ### Recovery
-![ZENTRIX AI Recovery](screenshots/recovery.png)
-
+![ZENTRIX AI Recovery](screenshots/Recovery.png)
 ---
 
 ## 6. Application Modules
