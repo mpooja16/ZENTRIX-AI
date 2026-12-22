@@ -2,21 +2,14 @@
 
 ### Intelligent Software Reliability Monitoring, Anomaly Detection, Root Cause Analysis & Controlled Recovery
 
-\<p align="center">
-&#x20; \<strong>Monitor. Detect. Diagnose. Recover. Verify.\</strong>
-\</p>
+\<p align="center">   \<strong>Monitor. Detect. Diagnose. Recover. Verify.\</strong> \</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12-blue?logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react\&logoColor=black)" />
-&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/License-Apache%202.0-green.svg](https://img.shields.io/badge/License-Apache%202.0-green.svg)" />
-\</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12-blue?logo=python\&logoColor=white)" alt="Python 3.12" />   \<img src="[https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react\&logoColor=black)" alt="React TypeScript" />   \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi\&logoColor=white)" alt="FastAPI" />   \<img src="[https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite\&logoColor=white)" alt="SQLite" />   \<img src="[https://img.shields.io/badge/License-Apache%202.0-green.svg](https://img.shields.io/badge/License-Apache%202.0-green.svg)" alt="Apache 2.0 License" /> \</p>
 
-ZENTRIX AI is a software reliability monitoring research prototype that observes system resource behaviour, detects statistical anomalies, analyses application logs, investigates probable incident causes and supports operator-approved recovery.
+ZENTRIX AI is an intelligent software reliability monitoring platform designed to monitor system resources, detect statistical anomalies, analyse application logs, identify probable incident causes and support human-approved recovery.
 
-It combines a React dashboard with a Python-based monitoring and diagnosis backend to provide a unified system reliability workspace.
+It combines a React-based dashboard with a Python FastAPI backend to provide a unified environment for system monitoring, incident investigation and controlled recovery.
+
 
 ---
 
@@ -265,7 +258,6 @@ The following are potential future enhancements, not currently implemented featu
 This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
 
 ---
-
 \<p align="center">   \<strong>ZENTRIX AI\</strong>\<br/>   Intelligent Software Reliability Platform \</p>
 
 \<p align="center">   \<a href="[https://github.com/mpooja16/ZENTRIX-AI](https://github.com/mpooja16/ZENTRIX-AI)">GitHub Repository\</a> \</p>
