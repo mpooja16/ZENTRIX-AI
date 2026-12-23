@@ -212,6 +212,15 @@ def health():
 def current_metrics():
     return collect_metrics()
 
+@app.get("/telemetry/history")
+def telemetry_history(limit: int = Query(default=50, ge=1, le=200)):
+    samples = get_telemetry_history(limit=limit)
+
+    return {
+        "status": "available",
+        "count": len(samples),
+        "samples": samples,
+    }
 
 @app.get("/trends/current")
 def current_trend():

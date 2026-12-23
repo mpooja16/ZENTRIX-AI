@@ -10,6 +10,8 @@ const api = axios.create({
 })
 
 export const zentrixAPI = {
+  telemetryHistory: (limit = 50) =>
+  api.get('/telemetry/history', { params: { limit } }),
   health: () => api.get('/health'),
   currentMetrics: () => api.get('/metrics/current'),
   currentTrend: () => api.get('/trends/current'),
