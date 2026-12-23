@@ -17,7 +17,23 @@ import type { LucideIcon } from 'lucide-react'
 import { zentrixAPI } from '../services/api'
 import './AIAgents.css'
 
-type Data = Record<string, any>
+type Data = Record<string, unknown>
+
+function asData(value: unknown): Data {
+  if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+    return value as Data
+  }
+
+  return {}
+}
+
+function displayValue(value: unknown, fallback = '--'): string {
+  if (typeof value === 'string' || typeof value === 'number') {
+    return String(value)
+  }
+
+  return fallback
+}
 
 interface Agent {
   name: string
@@ -59,7 +75,7 @@ const agents: Agent[] = [
   },
 ]
 
-function formatPercent(value: any): string {
+function formatPercent(value: unknown): string {
   const number = Number(value)
 
   if (value === undefined || value === null || !Number.isFinite(number)) {
@@ -105,33 +121,34 @@ function AIAgents() {
     }
   }
 
-  const analysis: Data = result?.multi_agent_analysis || {}
-  const agentReports: Data = analysis.agents || {}
+ const analysis = asData(result?.multi_agent_analysis)
+const agentReports = asData(analysis.agents)
 
-  const completedCount = agents.filter(
-    (agent) => agentReports[agent.key]?.status === 'completed',
-  ).length
+const completedCount = agents.filter(
+  (agent) => asData(agentReports[agent.key]).status === 'completed',
+).length
 
-  const predictionReport: Data = agentReports.prediction || {}
-const forecast: Data = predictionReport.forecasts || {}
+const predictionReport = asData(agentReports.prediction)
+const forecast = asData(predictionReport.forecasts)
 
-  const diagnosisReport: Data = agentReports.diagnosis || {}
-  const diagnosis: Data =
-    diagnosisReport.diagnosis ||
-    diagnosisReport.result ||
-    diagnosisReport
+const diagnosisReport = asData(agentReports.diagnosis)
+const diagnosis = asData(
+  diagnosisReport.diagnosis ||
+  diagnosisReport.result ||
+  diagnosisReport,
+)
 
-  const recoveryReport: Data = agentReports.recovery || {}
-  const recovery: Data =
-    recoveryReport.recovery ||
-    recoveryReport.recovery_plan ||
-    recoveryReport.result ||
-    recoveryReport
+const recoveryReport = asData(agentReports.recovery)
+const recovery = asData(
+  recoveryReport.recovery ||
+  recoveryReport.recovery_plan ||
+  recoveryReport.result ||
+  recoveryReport,
+)
 
-  const metrics: Data = result?.metrics || {}
+const metrics = asData(result?.metrics)
 
-  const hasResult = analysis.status === 'completed'
-
+const hasResult = analysis.status === 'completed'
   return (
     <div className="ai-agents-page">
 
@@ -205,7 +222,7 @@ const forecast: Data = predictionReport.forecasts || {}
 
         <div className="agent-summary-card">
           <span>Incident Reference</span>
-          <strong>{result?.incident_id ?? '--'}</strong>
+          <strong>{displayValue(result?.incident_id)}</strong>
           <small>Generated analysis record</small>
         </div>
 
@@ -229,7 +246,7 @@ const forecast: Data = predictionReport.forecasts || {}
 
           {agents.map((agent, index) => {
             const Icon = agent.icon
-            const report = agentReports[agent.key]
+            const report = asData(agentReports[agent.key])
             const completed = report?.status === 'completed'
 
             return (
@@ -301,7 +318,7 @@ const forecast: Data = predictionReport.forecasts || {}
             },
           ].map((item) => {
 
-            const forecastItem: Data = forecast[item.key] || {}
+            const forecastItem = asData(forecast[item.key])
 
 const predicted = forecastItem.predicted_value
 
@@ -353,13 +370,13 @@ const current =
         {hasResult ? (
           <div className="agent-result-card">
 
-            <h3>
-              {diagnosis.primary_cause || 'Diagnosis completed'}
-            </h3>
+          <h3>
+  {displayValue(diagnosis.primary_cause, 'Diagnosis completed')}
+</h3>
 
             <p>
               Confidence score:{' '}
-              {diagnosis.confidence_score ?? '--'}
+              {displayValue(diagnosis.confidence_score)}
             </p>
 
             <details>
@@ -394,7 +411,7 @@ const current =
         {hasResult ? (
           <div className="agent-result-card">
 
-            <h3>{recovery.mode || 'DRY_RUN'}</h3>
+          <h3>{displayValue(recovery.mode, 'DRY_RUN')}</h3>
 
             <p>
               Execution:{' '}
