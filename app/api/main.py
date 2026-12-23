@@ -271,7 +271,7 @@ def verify_recovery(incident_id: int):
     if incident is None:
         raise HTTPException(status_code=404, detail="Incident not found")
 
-    before = incident["metrics"]
+    before = incident.get("metrics") or incident.get("payload", {}).get("metrics")
     current = collect_metrics()
 
     tracked = ("cpu_percent", "memory_percent", "disk_percent")
