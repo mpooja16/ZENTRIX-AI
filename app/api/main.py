@@ -1,4 +1,6 @@
 ﻿"""ZENTRIX AI REST API."""
+from app.orchestration.zentrix_orchestrator import run_multi_agent_analysis
+
 from fastapi import FastAPI, HTTPException, Query
 from contextlib import asynccontextmanager
 from pydantic import BaseModel
@@ -220,6 +222,22 @@ def current_trend():
 def analyze():
     return analyze_current_system()
 
+@app.post("/ai-agents/analyze")
+def analyze_with_ai_agents():
+    payload = analyze_current_system()
+
+    samples = get_telemetry_history(limit=10)
+
+    agent_result = run_multi_agent_analysis(
+        metrics=payload["metrics"],
+        detection=payload["detection"],
+        samples=samples,
+        log_analysis=payload["application_logs"]["analysis"],
+    )
+
+    payload["multi_agent_analysis"] = agent_result
+
+    return payload
 
 @app.get("/incidents")
 def incidents(limit: int = Query(default=25, ge=1, le=100)):

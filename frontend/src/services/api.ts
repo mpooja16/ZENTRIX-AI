@@ -16,6 +16,8 @@ export const zentrixAPI = {
   incidents: (limit = 25) => api.get('/incidents', { params: { limit } }),
   incidentDetail: (id: number) => api.get(`/incidents/${id}`),
   analyze: () => api.post('/incidents/analyze'),
+ multiAgentAnalyze: () =>
+  api.post('/ai-agents/analyze', {}, { timeout: 60000 }),
   calibrationStatus: () => api.get('/calibration/status'),
 
   // Recovery operations
